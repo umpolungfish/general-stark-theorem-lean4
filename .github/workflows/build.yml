@@ -29,12 +29,13 @@ jobs:
           elan --version
           lean --version
 
-      - name: Clone mathlib at the pinned revision
+      - name: Clone mathlib at the pinned revision and apply the overlay
         run: |
           mkdir -p .lake/packages
           git clone --filter=blob:none --no-checkout https://github.com/leanprover-community/mathlib4 .lake/packages/mathlib
-          git -C .lake/packages/mathlib fetch --filter=blob:none origin 2b7ebefe8252ed16382c0b8e82fa83cf9cba7a4a
-          git -C .lake/packages/mathlib checkout 2b7ebefe8252ed16382c0b8e82fa83cf9cba7a4a
+          git -C .lake/packages/mathlib fetch --filter=blob:none origin 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+          git -C .lake/packages/mathlib checkout 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+          git apply --directory=.lake/packages/mathlib mathlib-overlay.patch
 
       - name: Fetch mathlib cache
         run: |
