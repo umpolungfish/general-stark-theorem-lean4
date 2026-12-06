@@ -5,7 +5,7 @@ authors:
     affiliation: "Independent researchers"
 title: "The Unconditional Stark Theorem at d = 2048: Class Number, Zeta Factorization, and the Kronecker Limit Identity for Q(sqrt(4190205)): A Lean 4 Formalization"
 version: v1.0.0
-doi: "10.5281/zenodo.XXXXXXX"
+doi: "10.5281/zenodo.24906831"
 date-released: 2026-12-06
 url: "https://github.com/umpolungfish/general-stark-theorem-lean4"
 license: "Apache-2.0"
