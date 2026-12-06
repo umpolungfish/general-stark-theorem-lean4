@@ -7,7 +7,7 @@
 [![Sorries](https://img.shields.io/badge/Sorries-0-brightgreen.svg)](#axiomatic-audit)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](./LICENSE)
 
-**Conventional write-up:** [Zenodo, doi:10.5281/zenodo.24906831](https://doi.org/10.5281/zenodo.24906831) (PDF, LaTeX source, and Markdown in the archived record)
+**Zenodo Archive:** [doi:10.5281/zenodo.24906831](https://doi.org/10.5281/zenodo.24906831)
 
 ## The main theorem
 
