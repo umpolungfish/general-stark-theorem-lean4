@@ -59,7 +59,7 @@ lake exe cache get   # fetch the Mathlib cache
 lake build
 ```
 
-`mathlib-overlay.patch` carries the small Mathlib overlay the tree is built against (twelve files on top of upstream `8f9d9cff6bd7`: the re-entry declarations, the `False.recOn` compiler shim in `Lean.Expr`, and supporting tweaks). The full build is 8117 jobs (Mathlib plus the 90-module `Imscribing` library) and produces zero warnings about unproven statements.
+`mathlib-overlay.patch` carries the small Mathlib overlay the tree is built against (twelve files on top of upstream `8f9d9cff6bd7`: the re-entry declarations, the `False.recOn` compiler shim in `Lean.Expr`, and supporting tweaks). The full build is 8106 jobs (Mathlib plus the 78-module `Imscribing` library) and produces zero warnings about unproven statements.
 
 The repository pins the toolchain name `p4rakernel`, a Lean 4 fork reporting version 4.28.0. CI pins the upstream `leanprover/lean4:v4.28.0` toolchain, which is the closest public build of the same kernel version. A fully local build reproduces the fork exactly.
 

@@ -77,14 +77,3 @@ import Imscribing.Primitives.Crystal
 import Imscribing.Primitives.Imscription
 import Imscribing.Primitives.TierCrossing
 import Imscribing.ReEntryConstructions
-import Imscribing.YangMills.ContinuumClosure
-import Imscribing.YangMills.Core
-import Imscribing.YangMills.CubicHaar4D
-import Imscribing.YangMills.FeynmanKac
-import Imscribing.YangMills.FeynmanKacAndStrongCoupling
-import Imscribing.YangMills.MassGapInstances
-import Imscribing.YangMills.OSCompletion
-import Imscribing.YangMills.StrongCouplingDobrushin
-import Imscribing.YangMills.StrongCouplingInfVol
-import Imscribing.YangMills.UnifiedLattice
-import Imscribing.YangMills.Wilson4DOp

@@ -482,7 +482,7 @@ The two <code>Lean.*</code> entries come from the two <code>native_decide</code>
 <span class="cmd">git</span> -C .lake/packages/mathlib checkout 8f9d9cff6bd728b17a24e163c9402775d9e6a365
 <span class="cmd">git</span> apply --directory=.lake/packages/mathlib mathlib-overlay.patch
 <span class="cmd">lake</span> exe cache get   <span class="cm"># fetch the Mathlib cache</span>
-<span class="cmd">lake</span> build           <span class="cm"># 8117 jobs, 0 sorries</span></pre>
+<span class="cmd">lake</span> build           <span class="cm"># 8106 jobs, 0 sorries</span></pre>
 </div>
 <p style="color:var(--dim); font-size:0.9rem;">
 The repository pins the toolchain name <code>p4rakernel</code>, a Lean 4 fork reporting version 4.28.0. CI pins the upstream <code>leanprover/lean4:v4.28.0</code> toolchain, the closest public build of the same kernel version. A fully local build against the fork reproduces the kernel-level audit exactly.
@@ -497,7 +497,7 @@ The conventional manuscript, with the abstract, the ten-layer statement of resul
 </p>
 
 <h2>Module structure</h2>
-<p>90 modules in dependency order; the 28 Stark modules:</p>
+<p>78 modules in dependency order; the 28 Stark modules:</p>
 <table>
 <tr><th>Module</th><th>Layer</th></tr>
 <tr><td><code>StarkClassNumberField</code></td><td>field, integers, discriminant, regulator</td></tr>
@@ -530,7 +530,7 @@ The conventional manuscript, with the abstract, the ten-layer statement of resul
 </ol>
 
 <footer>
-Lean 4 + Mathlib formalization · 90 modules · 8117 build jobs · zero sorries · axiom footprint <code>[propext, Classical.choice, Quot.sound]</code>
+Lean 4 + Mathlib formalization · 78 modules · 8106 build jobs · zero sorries · axiom footprint <code>[propext, Classical.choice, Quot.sound]</code>
 </footer>
 
 </div>

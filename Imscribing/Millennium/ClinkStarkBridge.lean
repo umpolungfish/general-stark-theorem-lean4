@@ -26,7 +26,6 @@ import Imscribing.Millennium.SIC_D12_Embedding
 import Imscribing.Millennium.ZaunerEmbeddingEquivalence
 import Imscribing.Millennium.Ring2048_Bridge
 import Imscribing.Millennium.SIC_D4_Frame
-import Imscribing.YangMills.MassGapInstances
 import Imscribing.Millennium.ZaunerTransportMap
 import Imscribing.Millennium.SIC_D2048_Moduli
 
@@ -2077,43 +2076,6 @@ theorem sic_2048_via_welch
 
 end StarkWelchReduction
 
-section WelchMassGapBridge
-
-/-- The Welch forced value is a strictly positive number: the constant that
-    equiangularity forces is the algebraic mass gap. -/
-theorem sic_forced_value_pos (d : ℕ) [NeZero d] (hd : 2 ≤ d) (ψ : ZMod d → ℂ)
-    (hunit : ∑ i : ZMod d, ‖ψ i‖ ^ 2 = 1) (c : ℝ)
-    (hconst : ∀ p q : Fin d, ¬ ((p : ℕ) = 0 ∧ (q : ℕ) = 0) →
-      ‖dotProduct (star ψ) ((whDisp d p.val q.val).mulVec ψ)‖ ^ 2 = c) :
-    0 < c := by
-  have hc := sic_overlap_forced_value d hd ψ hunit c hconst
-  rw [hc]
-  positivity
-
-/-- The forced WH overlap constant realizes the promoted mass-gap structure:
-    a two-level spectrum with gap Δ = c = 1/(d+1) > 0. -/
-theorem welch_forced_mass_gap (d : ℕ) [NeZero d] (hd : 2 ≤ d) (ψ : ZMod d → ℂ)
-    (hunit : ∑ i : ZMod d, ‖ψ i‖ ^ 2 = 1) (c : ℝ)
-    (hconst : ∀ p q : Fin d, ¬ ((p : ℕ) = 0 ∧ (q : ℕ) = 0) →
-      ‖dotProduct (star ψ) ((whDisp d p.val q.val).mulVec ψ)‖ ^ 2 = c) :
-    ∃ P : MassGapInstances.GappedSpectrum (Fin 2),
-      0 < P.Δ ∧ P.Δ = c := by
-  have hc := sic_overlap_forced_value d hd ψ hunit c hconst
-  have hcpos : 0 < c := by rw [hc]; positivity
-  let P : MassGapInstances.GappedSpectrum (Fin 2) :=
-    { E := fun i => if i = 0 then 0 else c
-      ground := 0
-      ground_zero := by simp
-      Δ := c
-      Δ_pos := hcpos
-      gap := by
-        intro n hn
-        fin_cases n
-        · contradiction
-        · simp }
-  exact ⟨P, hcpos, rfl⟩
-
-end WelchMassGapBridge
 
 
 section AssembledCertificate
