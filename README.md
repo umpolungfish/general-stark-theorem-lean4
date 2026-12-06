@@ -50,10 +50,14 @@ Beyond $d = 2048$, the development records the general quadratic Gauss-sum sign 
 ```bash
 git clone https://github.com/umpolungfish/general-stark-theorem-lean4.git
 cd general-stark-theorem-lean4
+mkdir -p .lake/packages
+git clone --filter=blob:none https://github.com/leanprover-community/mathlib4 .lake/packages/mathlib
+git -C .lake/packages/mathlib checkout 2b7ebefe8252ed16382c0b8e82fa83cf9cba7a4a
+lake exe cache get   # fetch the Mathlib cache
 lake build
 ```
 
-The full build is 8117 jobs (Mathlib plus the 90-module `Imscribing` library) and produces zero warnings about unproven statements. Fetch the Mathlib cache first if you want the build to be quick: `lake exe cache get`.
+The full build is 8117 jobs (Mathlib plus the 90-module `Imscribing` library) and produces zero warnings about unproven statements.
 
 The repository pins the toolchain name `p4rakernel`, a Lean 4 fork reporting version 4.28.0. CI pins the upstream `leanprover/lean4:v4.28.0` toolchain, which is the closest public build of the same kernel version. A fully local build reproduces the fork exactly.
 

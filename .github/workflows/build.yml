@@ -29,6 +29,12 @@ jobs:
           elan --version
           lean --version
 
+      - name: Clone mathlib at the pinned revision
+        run: |
+          mkdir -p .lake/packages
+          git clone --filter=blob:none https://github.com/leanprover-community/mathlib4 .lake/packages/mathlib
+          git -C .lake/packages/mathlib checkout 2b7ebefe8252ed16382c0b8e82fa83cf9cba7a4a
+
       - name: Fetch mathlib cache
         run: |
           lake exe cache get || true

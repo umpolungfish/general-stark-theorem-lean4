@@ -11,14 +11,6 @@
       "configFile": "lakefile.lean"
     },
     {
-      "dir": ".lake/packages/SICs",
-      "type": "path",
-      "name": "SICs",
-      "manifestFile": "lake-manifest.json",
-      "inherited": false,
-      "configFile": "lakefile.toml"
-    },
-    {
       "url": "https://github.com/leanprover-community/plausible",
       "type": "git",
       "subDir": null,
