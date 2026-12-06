@@ -37,6 +37,17 @@ jobs:
           git -C .lake/packages/mathlib checkout 8f9d9cff6bd728b17a24e163c9402775d9e6a365
           git apply --directory=.lake/packages/mathlib mathlib-overlay.patch
 
+      - name: Pin batteries to the upstream revision
+        run: |
+          python3 - <<'PYEOF'
+          import json
+          m = json.load(open('lake-manifest.json'))
+          for x in m['packages']:
+              if x['name'] == 'batteries':
+                  x['rev'] = '495c008c3e3f4fb4256ff5582ddb3abf3198026f'
+          json.dump(m, open('lake-manifest.json', 'w'), indent=2)
+          PYEOF
+
       - name: Fetch mathlib cache
         run: |
           lake exe cache get || true
