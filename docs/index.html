@@ -4,95 +4,417 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Unconditional Stark Theorem at d = 2048 in Lean 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
     onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
 <style>
   :root {
-    --bg: #0d1117;
-    --panel: #161b22;
-    --border: #30363d;
-    --text: #c9d1d9;
-    --dim: #8b949e;
-    --accent: #58a6ff;
-    --green: #3fb950;
-    --gold: #d29922;
+    --bg: #0a0e14;
+    --bg-elev: #0e131a;
+    --panel: #121821;
+    --panel-2: #161d28;
+    --border: #1f2732;
+    --border-strong: #2d3745;
+    --text: #c8d1dc;
+    --text-bright: #eef3f8;
+    --dim: #7d8798;
+    --dim-2: #566072;
+    --accent: #79b8ff;
+    --accent-2: #a78bfa;
+    --accent-glow: rgba(121, 184, 255, 0.14);
+    --green: #7ee787;
+    --gold: #f0b429;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    background: var(--bg);
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(ellipse 70% 45% at 50% -10%, rgba(121,184,255,0.10), transparent 70%),
+      radial-gradient(ellipse 50% 35% at 85% 8%, rgba(167,139,250,0.06), transparent 70%);
+    background-repeat: no-repeat;
     color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    line-height: 1.65;
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 3rem 1.5rem 5rem; }
-  h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 0.4rem; }
-  .subtitle { color: var(--dim); font-size: 1.05rem; margin-bottom: 1.2rem; }
-  .badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2.5rem; }
+  /* Thin gradient accent line at very top */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--green));
+    z-index: 100;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 3.5rem 1.5rem 6rem; }
+
+  /* ---------- Hero ---------- */
+  .hero { position: relative; margin-bottom: 2.6rem; }
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid rgba(121,184,255,0.25);
+    border-radius: 999px;
+    background: rgba(121,184,255,0.06);
+  }
+  h1 {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    margin: 0 0 0.7rem;
+    background: linear-gradient(135deg, #f4f8fc 0%, #a7ccff 45%, #c4a8ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  h1 .katex, h1 .katex * {
+    -webkit-text-fill-color: transparent;
+    background: none;
+  }
+  .subtitle {
+    color: var(--dim);
+    font-size: 1.05rem;
+    line-height: 1.55;
+    max-width: 68ch;
+    margin-bottom: 1.4rem;
+  }
+
+  /* ---------- Badges ---------- */
+  .badges { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-bottom: 0; }
   .badge {
-    display: inline-block; padding: 0.2rem 0.75rem; border-radius: 999px;
-    font-size: 0.78rem; font-weight: 600; border: 1px solid var(--border);
-    background: var(--panel); color: var(--text); text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--text);
+    text-decoration: none;
+    transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
   }
-  .badge.green { color: var(--green); border-color: rgba(63,185,80,0.4); }
-  .badge.blue  { color: var(--accent); border-color: rgba(88,166,255,0.4); }
-  .badge.gold  { color: var(--gold); border-color: rgba(210,153,34,0.4); }
+  .badge::before {
+    content: '';
+    flex: 0 0 6px;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--dim);
+  }
+  .badge:hover {
+    transform: translateY(-1px);
+    border-color: var(--border-strong);
+    background: var(--panel-2);
+  }
+  .badge.green { color: var(--green); border-color: rgba(126,231,135,0.28); }
+  .badge.green::before { background: var(--green); box-shadow: 0 0 8px var(--green); }
+  .badge.blue  { color: var(--accent); border-color: rgba(121,184,255,0.28); }
+  .badge.blue::before { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+  .badge.gold  { color: var(--gold); border-color: rgba(240,180,41,0.28); }
+  .badge.gold::before { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+  a.badge::before { display: none; }
+  a.badge::after {
+    content: '↗';
+    margin-left: 0.15rem;
+    opacity: 0.7;
+    font-size: 0.9em;
+  }
+
+  /* ---------- Headings ---------- */
   h2 {
-    font-size: 1.25rem; font-weight: 700; margin: 2.6rem 0 1rem;
-    padding-bottom: 0.4rem; border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 1.28rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 3rem 0 1rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-bright);
   }
+  h2::before {
+    content: '';
+    flex: 0 0 4px;
+    width: 4px;
+    height: 1.05em;
+    border-radius: 2px;
+    background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  }
+
+  /* ---------- Headline callout ---------- */
+  .headline {
+    position: relative;
+    padding: 1.4rem 1.7rem;
+    margin: 1.2rem 0 1.8rem;
+    border-radius: 12px;
+    border: 1px solid rgba(121,184,255,0.18);
+    background:
+      linear-gradient(135deg, rgba(121,184,255,0.07), rgba(167,139,250,0.04));
+  }
+  .headline::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 12px 12px 0 0;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  }
+  .headline p { margin: 0; }
+  .headline a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(121,184,255,0.35); }
+  .headline a:hover { border-bottom-color: var(--accent); }
+
+  /* ---------- Stat grid ---------- */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 0.85rem;
+    margin: 1.2rem 0;
+  }
+  .card {
+    position: relative;
+    padding: 1.1rem 1.2rem 1.15rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: linear-gradient(180deg, var(--panel-2), var(--panel));
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    overflow: hidden;
+  }
+  .card::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    opacity: 0;
+    transition: opacity 0.22s ease;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-strong);
+    box-shadow: 0 10px 30px -12px rgba(0,0,0,0.6);
+  }
+  .card:hover::after { opacity: 1; }
+  .card .big {
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--accent);
+    margin-bottom: 0.15rem;
+  }
+  .card .lbl {
+    font-size: 0.8rem;
+    color: var(--dim);
+    line-height: 1.4;
+  }
+
+  /* ---------- Panels / code ---------- */
   .panel {
-    background: var(--panel); border: 1px solid var(--border);
-    border-radius: 8px; padding: 1.2rem 1.4rem; margin: 1rem 0;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.2rem 1.4rem;
+    margin: 1.1rem 0;
     overflow-x: auto;
   }
+  .panel.theorem {
+    border-color: rgba(126,231,135,0.22);
+    box-shadow: inset 3px 0 0 var(--green);
+  }
+  .panel.audit {
+    border-color: rgba(240,180,41,0.22);
+    box-shadow: inset 3px 0 0 var(--gold);
+  }
+  .panel pre {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+  }
   pre {
-    background: #0a0d12; border: 1px solid var(--border); border-radius: 8px;
-    padding: 1rem 1.2rem; overflow-x: auto; font-size: 0.85rem; line-height: 1.55;
+    background: #070a0f;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.1rem 1.3rem;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 0.83rem;
+    line-height: 1.65;
+    color: #c9d4e0;
+    margin: 1rem 0;
   }
-  code { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
-  p code, li code { background: #21262d; border-radius: 4px; padding: 0.15rem 0.35rem; font-size: 0.85em; }
-  .theorem { border-left: 3px solid var(--green); }
-  .audit { border-left: 3px solid var(--gold); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.8rem; margin: 1.2rem 0; }
-  .card {
-    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
-    padding: 0.9rem 1rem;
+  code { font-family: var(--mono); }
+  p code, li code, td code {
+    background: #1c2430;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.1rem 0.4rem;
+    font-size: 0.83em;
+    color: #cfe0f5;
   }
-  .card .big { font-size: 1.35rem; font-weight: 700; color: var(--accent); }
-  .card .lbl { font-size: 0.8rem; color: var(--dim); }
-  ol li, ul li { margin: 0.35rem 0; }
-  a { color: var(--accent); }
-  .refs { font-size: 0.9rem; color: var(--dim); }
-  .refs li { margin: 0.25rem 0; }
-  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 0.9rem; }
-  th, td { border: 1px solid var(--border); padding: 0.5rem 0.75rem; text-align: left; }
-  th { background: var(--panel); }
-  footer { margin-top: 4rem; padding-top: 1.4rem; border-top: 1px solid var(--border); color: var(--dim); font-size: 0.85rem; }
+  .kw  { color: #c792ea; font-weight: 600; }
+  .op  { color: var(--accent); }
+  .cm  { color: var(--dim-2); font-style: italic; }
+  .ax  { color: var(--gold); }
+  .cmd { color: var(--accent-2); font-weight: 500; }
+
+  /* ---------- Five components (numbered cards) ---------- */
+  ol.five {
+    counter-reset: comp;
+    list-style: none;
+    padding: 0;
+    margin: 1.2rem 0;
+  }
+  ol.five > li {
+    counter-increment: comp;
+    position: relative;
+    padding: 1.1rem 1.3rem 1.1rem 3.6rem;
+    margin: 0.7rem 0;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: linear-gradient(180deg, var(--panel-2), var(--panel));
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  ol.five > li:hover {
+    border-color: var(--border-strong);
+    transform: translateX(2px);
+  }
+  ol.five > li::before {
+    counter-increment: none;
+    content: counter(comp);
+    position: absolute;
+    left: 1.1rem;
+    top: 1.1rem;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #0a0e14;
+    font-weight: 800;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 14px rgba(121,184,255,0.35);
+  }
+  ol.five > li strong { color: var(--text-bright); }
+
+  /* ---------- Generic lists ---------- */
+  ol li, ul li { margin: 0.4rem 0; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+  /* ---------- Table ---------- */
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 1.2rem 0;
+    font-size: 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  th, td {
+    padding: 0.7rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    background: var(--panel-2);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+  td { background: var(--bg-elev); }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--panel); }
+  td:first-child code { color: var(--accent); }
+
+  /* ---------- References ---------- */
+  .refs {
+    font-size: 0.9rem;
+    color: var(--dim);
+    padding-left: 1.3rem;
+    columns: 2;
+    column-gap: 2.4rem;
+  }
+  .refs li {
+    margin: 0 0 0.6rem;
+    padding-left: 0.2rem;
+    break-inside: avoid;
+  }
+  .refs em { color: var(--text); font-style: italic; }
+
+  /* ---------- Footer ---------- */
+  footer {
+    margin-top: 4.5rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--border);
+    color: var(--dim);
+    font-size: 0.85rem;
+    text-align: center;
+    line-height: 1.8;
+  }
+  footer code { color: var(--text); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 720px) {
+    .wrap { padding: 2.2rem 1.1rem 3.5rem; }
+    .refs { columns: 1; }
+    .subtitle { font-size: 1rem; }
+  }
+  @media (max-width: 460px) {
+    .grid { grid-template-columns: 1fr; }
+    .card .big { font-size: 1.2rem; }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-<h1>The Unconditional Stark Theorem at $d = 2048$</h1>
-<div class="subtitle">Class number, zeta factorization, and the Kronecker limit identity for $\mathbb{Q}(\sqrt{4190205})$: a Lean 4 + Mathlib formalization</div>
+<header class="hero">
+  <div class="hero-eyebrow">Lean 4 · Mathlib · Formalization</div>
+  <h1>The Unconditional Stark Theorem at $d = 2048$</h1>
+  <p class="subtitle">Class number, zeta factorization, and the Kronecker limit identity for $\mathbb{Q}(\sqrt{4190205})$: a Lean 4 + Mathlib formalization</p>
 
-<div class="badges">
-  <span class="badge green">Lean verified</span>
-  <span class="badge green">Axioms: standard only</span>
-  <span class="badge green">Sorries: 0</span>
-  <span class="badge blue">Lean 4 v4.28.0</span>
-  <span class="badge gold">Apache 2.0</span>
-  <a class="badge blue" href="https://github.com/umpolungfish/general-stark-theorem-lean4">Repository</a>
-</div>
+  <div class="badges">
+    <span class="badge green">Lean verified</span>
+    <span class="badge green">Axioms: standard only</span>
+    <span class="badge green">Sorries: 0</span>
+    <span class="badge blue">Lean 4 v4.28.0</span>
+    <span class="badge gold">Apache 2.0</span>
+    <a class="badge blue" href="https://github.com/umpolungfish/general-stark-theorem-lean4">Repository</a>
+  </div>
+</header>
 
 <h2>Headline</h2>
-<p>
-<a href="https://github.com/umpolungfish/general-stark-theorem-lean4/blob/main/Imscribing/Millennium/Stark_Resolution.lean"><code>Imscribing.Millennium.StarkResolution.stark_master_closure_unconditional</code></a>
-takes <strong>no hypotheses</strong> and returns, as a single kernel-checked conjunction, the complete rank-1 abelian Stark payload over $\mathbb{Q}$ at the real quadratic field $F = \mathbb{Q}(\sqrt{4190205})$.
-</p>
+<div class="headline">
+  <p>
+  <a href="https://github.com/umpolungfish/general-stark-theorem-lean4/blob/main/Imscribing/Millennium/Stark_Resolution.lean"><code>Imscribing.Millennium.StarkResolution.stark_master_closure_unconditional</code></a>
+  takes <strong>no hypotheses</strong> and returns, as a single kernel-checked conjunction, the complete rank-1 abelian Stark payload over $\mathbb{Q}$ at the real quadratic field $F = \mathbb{Q}(\sqrt{4190205})$.
+  </p>
+</div>
 
 <div class="grid">
   <div class="card"><div class="big">$D = 4190205$</div><div class="lbl">$= 3 \cdot 5 \cdot 409 \cdot 683$, conductor</div></div>
@@ -105,21 +427,21 @@ takes <strong>no hypotheses</strong> and returns, as a single kernel-checked con
 
 <h2>The theorem, verbatim</h2>
 <div class="panel theorem">
-<pre>theorem stark_master_closure_unconditional :
-    (epsilonReal 2048 * epsilonConjReal 2048 = 1 ∧            -- norm 1
-     epsilonReal 2048 + epsilonConjReal 2048 = (2047 : ℝ) ∧   -- trace 2047
-     (2046 : ℝ) &lt; epsilonReal 2048 ∧
-       epsilonReal 2048 &lt; (2047 : ℝ) ∧
-     (1/2047 : ℝ) &lt; epsilonConjReal 2048 ∧
-       epsilonConjReal 2048 &lt; (1/2046 : ℝ) ∧ ...) ∧
-    (gaussSum qchar' stdAddChar = √4190205) ∧                 -- τ(χ) = +√D
-    (deriv (ZMod.LFunction qchar) 0 = 64 * log ε) ∧           -- L'(0,χ)
-    (∀ g h : E ≃ₐ[ℚ] E, g.trans h = h.trans g) ∧              -- Galois abelian
-    ((mlOrbit 11).card = 4 ^ 11)                              -- SIC orbit</pre>
+<pre><span class="kw">theorem</span> stark_master_closure_unconditional :
+    (epsilonReal 2048 * epsilonConjReal 2048 = 1 <span class="op">∧</span>            <span class="cm">-- norm 1</span>
+     epsilonReal 2048 + epsilonConjReal 2048 = (2047 : ℝ) <span class="op">∧</span>   <span class="cm">-- trace 2047</span>
+     (2046 : ℝ) &lt; epsilonReal 2048 <span class="op">∧</span>
+       epsilonReal 2048 &lt; (2047 : ℝ) <span class="op">∧</span>
+     (1/2047 : ℝ) &lt; epsilonConjReal 2048 <span class="op">∧</span>
+       epsilonConjReal 2048 &lt; (1/2046 : ℝ) <span class="op">∧</span> ...) <span class="op">∧</span>
+    (gaussSum qchar' stdAddChar = √4190205) <span class="op">∧</span>                 <span class="cm">-- τ(χ) = +√D</span>
+    (deriv (ZMod.LFunction qchar) 0 = 64 * log ε) <span class="op">∧</span>           <span class="cm">-- L'(0,χ)</span>
+    (<span class="op">∀</span> g h : E ≃ₐ[ℚ] E, g.trans h = h.trans g) <span class="op">∧</span>              <span class="cm">-- Galois abelian</span>
+    ((mlOrbit 11).card = 4 ^ 11)                              <span class="cm">-- SIC orbit</span></pre>
 </div>
 
 <h2>Five components</h2>
-<ol>
+<ol class="five">
   <li><strong>Algebraic.</strong> The Stark unit $\varepsilon$: norm one, trace 2047, dominant real embedding in $(2046, 2047)$, conjugate in $(1/2047, 1/2046)$.</li>
   <li><strong>Galois.</strong> $E = \mathbb{Q}(\sqrt{\varepsilon})$ is biquadratic over $\mathbb{Q}$ with Klein-four group: abelian, hence the rank-1 abelian Stark conjecture (Hilbert's 12th problem for this field) is resolved.</li>
   <li><strong>Arithmetic.</strong> Class number 64 by an exhaustive, kernel-certified census of reduced quadratic forms and their reduction cycles, with the form-to-class map injective on representatives.</li>
@@ -143,8 +465,8 @@ takes <strong>no hypotheses</strong> and returns, as a single kernel-checked con
 <p>The audit gate <a href="https://github.com/umpolungfish/general-stark-theorem-lean4/blob/main/Imscribing/Millennium/StarkAudit.lean"><code>Imscribing.Millennium.StarkAudit</code></a> re-states four headline results and prints their axiom footprints. On the present build:</p>
 <div class="panel audit">
 <pre>'PrintAx.Imscribing.Millennium.StarkResolution.stark_master_closure_unconditional'
-depends on axioms: [propext, Classical.choice, Lean.ofReduceBool,
-                    Lean.trustCompiler, Quot.sound]</pre>
+depends on axioms: [<span class="ax">propext</span>, <span class="ax">Classical.choice</span>, <span class="ax">Lean.ofReduceBool</span>,
+                    <span class="ax">Lean.trustCompiler</span>, <span class="ax">Quot.sound</span>]</pre>
 </div>
 <p>
 The two <code>Lean.*</code> entries come from the two <code>native_decide</code> finite computations (the reduced-form cycle census and the zeta-factorization divisor count): compiler-trust axioms for kernel-certified numerical evaluation, nothing more. The audit-gate restatements themselves depend only on $[\mathrm{propext}, \mathrm{Classical.choice}, \mathrm{Quot.sound}]$. There are zero <code>sorry</code>s in the tree.
@@ -152,15 +474,15 @@ The two <code>Lean.*</code> entries come from the two <code>native_decide</code>
 
 <h2>Build</h2>
 <div class="panel">
-<pre>git clone https://github.com/umpolungfish/general-stark-theorem-lean4.git
-cd general-stark-theorem-lean4
-mkdir -p .lake/packages
-git clone --filter=blob:none --no-checkout https://github.com/leanprover-community/mathlib4 .lake/packages/mathlib
-git -C .lake/packages/mathlib fetch --filter=blob:none origin 8f9d9cff6bd728b17a24e163c9402775d9e6a365
-git -C .lake/packages/mathlib checkout 8f9d9cff6bd728b17a24e163c9402775d9e6a365
-git apply --directory=.lake/packages/mathlib mathlib-overlay.patch
-lake exe cache get   # fetch the Mathlib cache
-lake build           # 8117 jobs, 0 sorries</pre>
+<pre><span class="cmd">git</span> clone https://github.com/umpolungfish/general-stark-theorem-lean4.git
+<span class="cmd">cd</span> general-stark-theorem-lean4
+<span class="cmd">mkdir</span> -p .lake/packages
+<span class="cmd">git</span> clone --filter=blob:none --no-checkout https://github.com/leanprover-community/mathlib4 .lake/packages/mathlib
+<span class="cmd">git</span> -C .lake/packages/mathlib fetch --filter=blob:none origin 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+<span class="cmd">git</span> -C .lake/packages/mathlib checkout 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+<span class="cmd">git</span> apply --directory=.lake/packages/mathlib mathlib-overlay.patch
+<span class="cmd">lake</span> exe cache get   <span class="cm"># fetch the Mathlib cache</span>
+<span class="cmd">lake</span> build           <span class="cm"># 8117 jobs, 0 sorries</span></pre>
 </div>
 <p style="color:var(--dim); font-size:0.9rem;">
 The repository pins the toolchain name <code>p4rakernel</code>, a Lean 4 fork reporting version 4.28.0. CI pins the upstream <code>leanprover/lean4:v4.28.0</code> toolchain, the closest public build of the same kernel version. A fully local build against the fork reproduces the kernel-level audit exactly.
@@ -208,7 +530,7 @@ The conventional manuscript, with the abstract, the ten-layer statement of resul
 </ol>
 
 <footer>
-Lean 4 + Mathlib formalization · 90 modules · 8117 build jobs · zero sorries · axiom footprint [propext, Classical.choice, Quot.sound]
+Lean 4 + Mathlib formalization · 90 modules · 8117 build jobs · zero sorries · axiom footprint <code>[propext, Classical.choice, Quot.sound]</code>
 </footer>
 
 </div>
