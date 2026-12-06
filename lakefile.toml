@@ -1,0 +1,36 @@
+name = "general-stark-theorem"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["Imscribing"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+# Linters off, same policy as the source tree: the wall of warnings hides the
+# one warning that would matter. `weak.` keeps this forward-compatible.
+weak.linter.mathlibStandardSet = false
+weak.linter.unusedVariables = false
+weak.linter.unusedSimpArgs = false
+weak.linter.unusedTactic = false
+weak.linter.unreachableTactic = false
+weak.linter.unnecessarySimpa = false
+weak.linter.unnecessarySeqFocus = false
+weak.linter.unusedSectionVars = false
+weak.linter.unusedDecidableInType = false
+weak.linter.dupNamespace = false
+weak.linter.flexible = false
+
+[[require]]
+name = "mathlib"
+path = ".lake/packages/mathlib"
+
+[[require]]
+name = "SICs"
+path = ".lake/packages/SICs"
+
+[[lean_lib]]
+name = "Imscribing"
+root = "Imscribing"
+globs = ["Imscribing"]

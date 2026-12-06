@@ -1,0 +1,77 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite it as below."
+authors:
+  - family-names: "Stark Theorem Lean 4 Formalization Team"
+    affiliation: "Independent researchers"
+title: "The Unconditional Stark Theorem at d = 2048: Class Number, Zeta Factorization, and the Kronecker Limit Identity for Q(sqrt(4190205)): A Lean 4 Formalization"
+version: v1.0.0
+doi: "10.5281/zenodo.XXXXXXX"
+date-released: 2026-12-06
+url: "https://github.com/umpolungfish/general-stark-theorem-lean4"
+license: "Apache-2.0"
+keywords:
+  - "Stark conjectures"
+  - "class number"
+  - "quadratic forms"
+  - "Kronecker limit formula"
+  - "Gauss sums"
+  - "Dirichlet L-functions"
+  - "Hilbert 12th problem"
+  - "SIC-POVM"
+  - "formal verification"
+  - "Lean 4"
+references:
+  - type: "article"
+    title: "Class fields and real quadratic fields"
+    authors:
+      - family-names: "Stark"
+        given-names: "Harold M."
+    journal: "Annals of Mathematics Studies"
+    year: 1979
+  - type: "book"
+    title: "Les conjectures de Stark sur les fonctions L d'Artin en s = 0"
+    authors:
+      - family-names: "Tate"
+        given-names: "John"
+    publisher: "Birkhäuser"
+    year: 1984
+  - type: "book"
+    title: "Multiplicative Number Theory"
+    authors:
+      - family-names: "Davenport"
+        given-names: "Harold"
+    publisher: "Springer"
+    year: 1980
+  - type: "book"
+    title: "Gauss and Jacobi Sums"
+    authors:
+      - family-names: "Berndt"
+        given-names: "Bruce C."
+      - family-names: "Evans"
+        given-names: "Ronald J."
+      - family-names: "Williams"
+        given-names: "Kenneth S."
+    publisher: "Wiley"
+    year: 1998
+  - type: "article"
+    title: "Symmetric informationally complete quantum measurements"
+    authors:
+      - family-names: "Renes"
+        given-names: "Joseph M."
+      - family-names: "Blume-Kohout"
+        given-names: "Robin"
+      - family-names: "Scott"
+        given-names: "Andrew J."
+      - family-names: "Caves"
+        given-names: "Carlton M."
+    journal: "J. Math. Phys."
+    volume: 45
+    pages: "2171"
+    year: 2004
+  - type: "phdthesis"
+    title: "Quantendesigns: Grundzüge einer nichtkommutativen Designtheorie"
+    authors:
+      - family-names: "Zauner"
+        given-names: "Gerhard"
+    institution: "Universität Wien"
+    year: 1999
