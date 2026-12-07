@@ -40,8 +40,8 @@ The class number 64 is proved by an exhaustive, kernel-certified census of reduc
 Beyond $d = 2048$, the development records the general quadratic Gauss-sum sign chain in [`Imscribing/Millennium/StarkQuadraticGeneralSign.lean`](./Imscribing/Millennium/StarkQuadraticGeneralSign.lean):
 
 - the chirp-Gauss identity at every odd squarefree level (`StarkChirpGaussGeneral`),
-- the even evaluation $\operatorname{chirp}(Q) = (1+i)\sqrt{Q}$ at every $Q \equiv 0 \pmod 4$ (`StarkDualLimitEven4`),
-- the parity split $\operatorname{chirp}(4d) = 2(1-i)\,\operatorname{chirp}(d)$ for odd $d \equiv 3 \pmod 4$ (`StarkChirpEven4`),
+- the even evaluation $\mathrm{chirp}(Q) = (1+i)\sqrt{Q}$ at every $Q \equiv 0 \pmod 4$ (`StarkDualLimitEven4`),
+- the parity split $\mathrm{chirp}(4d) = 2(1-i)\,\mathrm{chirp}(d)$ for odd $d \equiv 3 \pmod 4$ (`StarkChirpEven4`),
 - the odd sign $\tau(\chi_d) = i\sqrt{d}$,
 - and the unconditional Kronecker central value $2\,L'(0, \chi_D) = \sqrt{D}\,L(1, \chi_D)$.
 
