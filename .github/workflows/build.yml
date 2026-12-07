@@ -59,6 +59,26 @@ jobs:
         run: |
           lake exe cache get || true
 
+      - name: Add swap for the heavy Millennium modules
+        run: |
+          sudo fallocate -l 8G /swapfile
+          sudo chmod 600 /swapfile
+          sudo mkswap /swapfile
+          sudo swapon /swapfile
+          free -h
+
+      - name: Build heavy Millennium tail (single core, one module at a time)
+        run: |
+          set -o pipefail
+          for attempt in 1 2 3; do
+            echo "Heavy-tail attempt $attempt"
+            if taskset -c 0 lake build Imscribing.Millennium.Stark_Resolution 2>&1 | tee >(stdbuf -oL grep --line-buffered -E "Built Imscribing|Replayed Imscribing" | while IFS= read -r line; do printf '`%s`\n' "$line" >> "$GITHUB_STEP_SUMMARY"; done); then
+              exit 0
+            fi
+            echo "Heavy-tail attempt $attempt failed, retrying"
+          done
+          exit 1
+
       - name: Build Stark Theorem Library
         run: |
           set -o pipefail
