@@ -61,10 +61,11 @@ jobs:
 
       - name: Add swap for the heavy Millennium modules
         run: |
-          sudo fallocate -l 8G /swapfile
-          sudo chmod 600 /swapfile
-          sudo mkswap /swapfile
-          sudo swapon /swapfile
+          free -h
+          sudo fallocate -l 8G /mnt/swapfile2
+          sudo chmod 600 /mnt/swapfile2
+          sudo mkswap /mnt/swapfile2
+          sudo swapon /mnt/swapfile2
           free -h
 
       - name: Build heavy Millennium tail (single core, one module at a time)
