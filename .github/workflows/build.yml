@@ -64,7 +64,7 @@ jobs:
           set -o pipefail
           for attempt in 1 2 3; do
             echo "Build attempt $attempt"
-            if lake build -j 2 Imscribing 2>&1 | tee >(stdbuf -oL grep --line-buffered -E "Built Imscribing|Replayed Imscribing" | while IFS= read -r line; do printf '`%s`\n' "$line" >> "$GITHUB_STEP_SUMMARY"; done); then
+            if taskset -c 0,1 lake build Imscribing 2>&1 | tee >(stdbuf -oL grep --line-buffered -E "Built Imscribing|Replayed Imscribing" | while IFS= read -r line; do printf '`%s`\n' "$line" >> "$GITHUB_STEP_SUMMARY"; done); then
               exit 0
             fi
             echo "Attempt $attempt failed, retrying"
