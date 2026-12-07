@@ -14,6 +14,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Cache project build artifacts
+        uses: actions/cache@v4
+        with:
+          path: .lake/build
+          key: starkbuild-${{ runner.os }}-${{ github.sha }}
+          restore-keys: starkbuild-${{ runner.os }}-
+
       - name: Install elan (Lean 4 toolchain manager)
         run: |
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
@@ -55,7 +62,14 @@ jobs:
       - name: Build Stark Theorem Library
         run: |
           set -o pipefail
-          lake build Imscribing 2>&1 | tee >(stdbuf -oL grep --line-buffered -E "Built Imscribing|Replayed Imscribing" | while IFS= read -r line; do printf '`%s`\n' "$line" >> "$GITHUB_STEP_SUMMARY"; done)
+          for attempt in 1 2 3; do
+            echo "Build attempt $attempt"
+            if lake build -j 2 Imscribing 2>&1 | tee >(stdbuf -oL grep --line-buffered -E "Built Imscribing|Replayed Imscribing" | while IFS= read -r line; do printf '`%s`\n' "$line" >> "$GITHUB_STEP_SUMMARY"; done); then
+              exit 0
+            fi
+            echo "Attempt $attempt failed, retrying"
+          done
+          exit 1
 
       - name: Run Kernel Axiom Audit
         run: |
