@@ -10,6 +10,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    concurrency:
+      group: build-${{ github.ref }}
+      cancel-in-progress: true
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -59,6 +62,12 @@ jobs:
         run: |
           lake exe cache get || true
 
+      - name: Restore cached Mathlib build (overlay + pinned rev)
+        uses: actions/cache@v4
+        with:
+          path: .lake/packages/mathlib/.lake/build
+          key: mathlibbuild-${{ runner.os }}-8f9d9cff6bd728b17a24e163c9402775d9e6a365-${{ hashFiles('mathlib-overlay.patch') }}
+
       - name: Add swap for the heavy Millennium modules
         run: |
           free -h
@@ -67,6 +76,11 @@ jobs:
           sudo mkswap /mnt/swapfile2
           sudo swapon /mnt/swapfile2
           free -h
+
+      - name: Build Mathlib with the overlay (full parallelism)
+        run: |
+          set -o pipefail
+          lake build Mathlib 2>&1 | tee >(stdbuf -oL grep --line-buffered -E "Built Mathlib|Replayed Mathlib" | while IFS= read -r line; do printf '`%s`\n' "$line" >> "$GITHUB_STEP_SUMMARY"; done)
 
       - name: Build heavy Millennium tail (single core, one module at a time)
         run: |
