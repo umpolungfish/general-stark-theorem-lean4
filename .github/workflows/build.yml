@@ -54,7 +54,8 @@ jobs:
 
       - name: Build Stark Theorem Library
         run: |
-          lake build Imscribing
+          set -o pipefail
+          lake build Imscribing 2>&1 | tee >(stdbuf -oL grep --line-buffered -E "Built Imscribing|Replayed Imscribing" | while IFS= read -r line; do printf '`%s`\n' "$line" >> "$GITHUB_STEP_SUMMARY"; done)
 
       - name: Run Kernel Axiom Audit
         run: |
