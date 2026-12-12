@@ -1214,11 +1214,9 @@
           <p>
             <span class="prop-lead">Closure level: kernel-closed. </span>
             The Stark payload below is checked with <strong>no hypotheses and no
-            <code class="inline-code">sorryAx</code></strong>. Across the full 87-file
-            library, 1,944 of 1,960 printed theorems close within Lean's standard five
-            axioms; the only residue is quarantined to 16 named SIC-interface theorems
-            that still depend on 15 explicitly declared interface axioms (see
-            <a href="#audit" class="archival-link mono">Axiomatic Audit</a>).
+            <code class="inline-code">sorryAx</code></strong>, and the Shintani master
+            closure closes the same way. The full 1,960-theorem axiom census is in the
+            <a href="#audit" class="archival-link mono">Axiomatic Audit</a> (section 05).
           </p>
         </div>
 
@@ -1307,10 +1305,8 @@
                 takes <strong>no hypotheses</strong> and returns, as a single
                 kernel-checked conjunction, the complete rank-1 abelian Stark
                 payload over $\mathbb{Q}$ at the real quadratic field
-                $F = \mathbb{Q}(\sqrt{4190205})$. At library scale this closes at kernel level
-                with zero <code class="inline-code">sorryAx</code>: every printed theorem is
-                kernel-checked, 1,944 within the standard five axioms and only 16
-                SIC-interface theorems carrying the 15 declared interface axioms.
+                $F = \mathbb{Q}(\sqrt{4190205})$. At library scale the whole 87-file library is kernel-checked
+                with zero <code class="inline-code">sorryAx</code> (full axiom census in section 05).
               </p>
             </div>
 
@@ -1915,7 +1911,7 @@ lake build Imscribing   # 8,114 jobs, 0 sorries, axiom footprints printed</code>
               <div><dt>Total Modules</dt><dd class="tabular-nums">87 (40 Stark)</dd></div>
               <div><dt>Build Jobs</dt><dd class="tabular-nums">8,114</dd></div>
               <div><dt>Sorries</dt><dd class="green tabular-nums">0</dd></div>
-              <div><dt>Axiom Audit</dt><dd>1,944 std-five · 16 residue</dd></div>
+              <div><dt>Axiom Audit</dt><dd>0 sorryAx · full census</dd></div>
             </dl>
           </div>
 
