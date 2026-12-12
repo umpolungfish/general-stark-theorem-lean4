@@ -116,3 +116,16 @@ theorem hadron_belnap_tier : imscriptionTier hadronBelnapImscription = Ouroboric
   native_decide
 
 end Imscribing.Paraconsistent.HadronBelnap
+
+/- Axiom audit: footprint of every theorem defined in this file
+    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
+#print axioms Imscribing.Paraconsistent.HadronBelnap.Baryon.colors_charged
+#print axioms Imscribing.Paraconsistent.HadronBelnap.Baryon.colors_distinct
+#print axioms Imscribing.Paraconsistent.HadronBelnap.Baryon.colors_join_white
+#print axioms Imscribing.Paraconsistent.HadronBelnap.Meson.condition
+#print axioms Imscribing.Paraconsistent.HadronBelnap.baryon_frobenius
+#print axioms Imscribing.Paraconsistent.HadronBelnap.baryon_is_white
+#print axioms Imscribing.Paraconsistent.HadronBelnap.hadron_belnap_tier
+#print axioms Imscribing.Paraconsistent.HadronBelnap.hadron_frobenius_unified
+#print axioms Imscribing.Paraconsistent.HadronBelnap.meson_frobenius
+#print axioms Imscribing.Paraconsistent.HadronBelnap.meson_is_white

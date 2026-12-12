@@ -270,3 +270,11 @@ theorem ax_equi_representation_is_zauner (n : ℕ) [NeZero (2 ^ n)] :
 end -- noncomputable section
 
 end Imscribing.Millennium.ZaunerEmbeddingEquivalence
+
+/- Axiom audit: footprint of every theorem defined in this file
+    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
+#print axioms Imscribing.Millennium.ZaunerEmbeddingEquivalence.ax_equi_representation_is_zauner
+#print axioms Imscribing.Millennium.ZaunerEmbeddingEquivalence.belnap_structural_skeleton
+#print axioms Imscribing.Millennium.ZaunerEmbeddingEquivalence.group_bifurcation_lemma
+#print axioms Imscribing.Millennium.ZaunerEmbeddingEquivalence.hilbert_embedding_equiv_zauner
+#print axioms Imscribing.Millennium.ZaunerEmbeddingEquivalence.zauner_for_all_pow2_iff_embedding_for_all_pow2

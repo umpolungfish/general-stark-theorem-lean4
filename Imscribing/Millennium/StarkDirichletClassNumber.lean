@@ -251,3 +251,18 @@ theorem package_eps_eq_pellUnit_eleven :
 #print axioms package_eps_eq_pellUnit_eleven
 
 end Imscribing.Millennium.StarkGeneral
+
+/- Axiom audit: footprint of every theorem defined in this file
+    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
+#print axioms Imscribing.Millennium.StarkGeneral.RealQuadraticPackage.discr_eq
+#print axioms Imscribing.Millennium.StarkGeneral.RealQuadraticPackage.h2
+#print axioms Imscribing.Millennium.StarkGeneral.RealQuadraticPackage.hD1
+#print axioms Imscribing.Millennium.StarkGeneral.RealQuadraticPackage.hD4
+#print axioms Imscribing.Millennium.StarkGeneral.RealQuadraticPackage.hdeg2
+#print axioms Imscribing.Millennium.StarkGeneral.RealQuadraticPackage.heps
+#print axioms Imscribing.Millennium.StarkGeneral.RealQuadraticPackage.hodd
+#print axioms Imscribing.Millennium.StarkGeneral.RealQuadraticPackage.hsq
+#print axioms Imscribing.Millennium.StarkGeneral.RealQuadraticPackage.nrC
+#print axioms Imscribing.Millennium.StarkGeneral.RealQuadraticPackage.nrR
+#print axioms Imscribing.Millennium.StarkGeneral.RealQuadraticPackage.regulator_eq
+#print axioms Imscribing.Millennium.StarkGeneral.RealQuadraticPackage.tor2

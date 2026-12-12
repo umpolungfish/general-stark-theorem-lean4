@@ -308,3 +308,40 @@ theorem shift_eq :
   native_decide
 
 end Imscribing.Millennium.StarkClassNumberCertificate
+
+/- Axiom audit: footprint of every theorem defined in this file
+    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
+#print axioms Imscribing.Millennium.StarkClassNumberCertificate.alpha_coord_one
+#print axioms Imscribing.Millennium.StarkClassNumberCertificate.alpha_coord_one_int
+#print axioms Imscribing.Millennium.StarkClassNumberCertificate.alpha_coord_zero
+#print axioms Imscribing.Millennium.StarkClassNumberCertificate.alpha_coord_zero_int
+#print axioms Imscribing.Millennium.StarkClassNumberCertificate.beta_coord
+#print axioms Imscribing.Millennium.StarkClassNumberCertificate.bridge_comm
+#print axioms Imscribing.Millennium.StarkClassNumberCertificate.bridge_comp
+#print axioms Imscribing.Millennium.StarkClassNumberCertificate.disc_rel
+#print axioms Imscribing.Millennium.StarkClassNumberCertificate.formClassNumber_eq
+#print axioms Imscribing.Millennium.StarkClassNumberCertificate.holobound
+#print axioms Imscribing.Millennium.StarkClassNumberCertificate.k_const
+#print axioms Imscribing.Millennium.StarkClassNumberCertificate.k_ediv
+#print axioms Imscribing.Millennium.StarkClassNumberCertificate.k_twice
+#print axioms Imscribing.Millennium.StarkClassNumberCertificate.key_injective
+#print axioms Imscribing.Millennium.StarkClassNumberCertificate.leading_pos
+#print axioms Imscribing.Millennium.StarkClassNumberCertificate.moat_bridge_type
+#print axioms Imscribing.Millennium.StarkClassNumberCertificate.moat_cross
+#print axioms Imscribing.Millennium.StarkClassNumberCertificate.moat_parity
+#print axioms Imscribing.Millennium.StarkClassNumberCertificate.natAbs_pos
+#print axioms Imscribing.Millennium.StarkClassNumberCertificate.phi_c_cycleMin_mem
+#print axioms Imscribing.Millennium.StarkClassNumberCertificate.phi_c_roundtrip
+#print axioms Imscribing.Millennium.StarkClassNumberCertificate.qAct_comp
+#print axioms Imscribing.Millennium.StarkClassNumberCertificate.qAct_disc
+#print axioms Imscribing.Millennium.StarkClassNumberCertificate.qAct_one
+#print axioms Imscribing.Millennium.StarkClassNumberCertificate.qRho_eq_rho
+#print axioms Imscribing.Millennium.StarkClassNumberCertificate.qSign_involutive
+#print axioms Imscribing.Millennium.StarkClassNumberCertificate.reducedForms_length
+#print axioms Imscribing.Millennium.StarkClassNumberCertificate.rho_mod
+#print axioms Imscribing.Millennium.StarkClassNumberCertificate.s_eq_sqrt
+#print axioms Imscribing.Millennium.StarkClassNumberCertificate.shift_eq
+#print axioms Imscribing.Millennium.StarkClassNumberCertificate.shift_mem_reduced
+#print axioms Imscribing.Millennium.StarkClassNumberCertificate.tempd2_rho_mem
+#print axioms Imscribing.Millennium.StarkClassNumberCertificate.wind_bridge
+#print axioms Imscribing.Millennium.StarkClassNumberCertificate.zwind_close

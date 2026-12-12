@@ -354,3 +354,6 @@ def euler_touchard_opn : Imscription := {
 }
 
 end Imscribing.Primitives
+
+-- Axiom audit: definition-only module (no theorems).
+-- Full library enumeration: docs/AXIOM_AUDIT.md.

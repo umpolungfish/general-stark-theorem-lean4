@@ -756,3 +756,38 @@ theorem transport_equivalent_to_zauner (sc : stark_conjecture_2048) :
 end -- noncomputable section
 
 end Imscribing.Millennium.ZaunerTransportMap
+
+/- Axiom audit: footprint of every theorem defined in this file
+    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
+#print axioms Imscribing.Millennium.ZaunerTransportMap.b_fiducial_bnot_fixed
+#print axioms Imscribing.Millennium.ZaunerTransportMap.b_fiducial_meet_absorbing
+#print axioms Imscribing.Millennium.ZaunerTransportMap.b_fiducial_self_dual
+#print axioms Imscribing.Millennium.ZaunerTransportMap.belnap_skeleton_unconditional
+#print axioms Imscribing.Millennium.ZaunerTransportMap.dialetheic_fiducial_paradox
+#print axioms Imscribing.Millennium.ZaunerTransportMap.equiangularity_reconciliation
+#print axioms Imscribing.Millennium.ZaunerTransportMap.evalf_character_obstruction
+#print axioms Imscribing.Millennium.ZaunerTransportMap.ground_matches_tuple
+#print axioms Imscribing.Millennium.ZaunerTransportMap.m_2048_not_square
+#print axioms Imscribing.Millennium.ZaunerTransportMap.open_plank_characterization
+#print axioms Imscribing.Millennium.ZaunerTransportMap.reduction_recovers_fiducial
+#print axioms Imscribing.Millennium.ZaunerTransportMap.skeleton_equiangular
+#print axioms Imscribing.Millennium.ZaunerTransportMap.skeleton_is_unconditionally_sic
+#print axioms Imscribing.Millennium.ZaunerTransportMap.skeleton_orbit_size
+#print axioms Imscribing.Millennium.ZaunerTransportMap.stark_implies_sic_2048
+#print axioms Imscribing.Millennium.ZaunerTransportMap.structural_shadow_agreement
+#print axioms Imscribing.Millennium.ZaunerTransportMap.transport_equivalent_to_zauner
+#print axioms Imscribing.Millennium.ZaunerTransportMap.transport_preserves_norm_sq
+#print axioms Imscribing.Millennium.ZaunerTransportMap.zauner_correspondence_2048
+#print axioms Imscribing.Millennium.ZaunerTransportMap.zauner_d_ge_4
+#print axioms Imscribing.Millennium.ZaunerTransportMap.zauner_order_three
+#print axioms Imscribing.Millennium.ZaunerTransportMap.zauner_transport_frobenius
+#print axioms Imscribing.Millennium.ZaunerTransportMap.zauner_transport_frobenius_verified
+#print axioms Imscribing.Millennium.ZaunerTransportMap.zauner_transport_theorem
+#print axioms Imscribing.Millennium.ZaunerTransportMap.amp_mul_star
+#print axioms Imscribing.Millennium.ZaunerTransportMap.instNeZeroNatZauner_d
+#print axioms Imscribing.Millennium.ZaunerTransportMap.omega_d_eq
+#print axioms Imscribing.Millennium.ZaunerTransportMap.omega_d_normSq
+#print axioms Imscribing.Millennium.ZaunerTransportMap.omega_d_not_real
+#print axioms Imscribing.Millennium.ZaunerTransportMap.transport_b_fiducial_apply
+#print axioms Imscribing.Millennium.ZaunerTransportMap.two_pow_lt_zauner_d
+#print axioms Imscribing.Millennium.ZaunerTransportMap.zauner_d_pos

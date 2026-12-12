@@ -294,3 +294,23 @@ lemma knr_unconditional :
     _ = 2 * (((hField : ℕ) : ℝ) * Real.log (epsilonReal 2048)) := by rw [h64]; ring
 
 end Imscribing.Millennium.StarkReducedIdealSameCycle
+
+/- Axiom audit: footprint of every theorem defined in this file
+    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
+#print axioms Imscribing.Millennium.StarkReducedIdealSameCycle.classNumber_eq_64_unconditional
+#print axioms Imscribing.Millennium.StarkReducedIdealSameCycle.cycleMin_key_le_cert
+#print axioms Imscribing.Millennium.StarkReducedIdealSameCycle.cycleMin_orbit_const
+#print axioms Imscribing.Millennium.StarkReducedIdealSameCycle.cycleReps_fixed
+#print axioms Imscribing.Millennium.StarkReducedIdealSameCycle.key_return
+#print axioms Imscribing.Millennium.StarkReducedIdealSameCycle.key_return_cert
+#print axioms Imscribing.Millennium.StarkReducedIdealSameCycle.knr_unconditional
+#print axioms Imscribing.Millennium.StarkReducedIdealSameCycle.orbitList_key_inj
+#print axioms Imscribing.Millennium.StarkReducedIdealSameCycle.orbitList_mem_reduced
+#print axioms Imscribing.Millennium.StarkReducedIdealSameCycle.orbitList_mk
+#print axioms Imscribing.Millennium.StarkReducedIdealSameCycle.repClass_injective
+#print axioms Imscribing.Millennium.StarkReducedIdealSameCycle.rhoIter_add
+#print axioms Imscribing.Millennium.StarkReducedIdealSameCycle.rhoIter_eq_iterate
+#print axioms Imscribing.Millennium.StarkReducedIdealSameCycle.rhoIter_mem
+#print axioms Imscribing.Millennium.StarkReducedIdealSameCycle.rhoIter_mod
+#print axioms Imscribing.Millennium.StarkReducedIdealSameCycle.rhoIter_mod_mul
+#print axioms Imscribing.Millennium.StarkReducedIdealSameCycle.zwind_eq

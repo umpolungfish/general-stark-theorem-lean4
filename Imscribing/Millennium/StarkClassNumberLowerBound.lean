@@ -1078,3 +1078,33 @@ theorem hasBoundedGenerator_of_classEq (f g : ℕ × ℕ × ℤ) (hf : f ∈ red
     refine Dvd.intro w' ?_
     rw [Xcoef, Bcoef]
     ring
+
+/- Axiom audit: footprint of every theorem defined in this file
+    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
+#print axioms Imscribing.Millennium.StarkClassNumberLowerBound.algebraMap_eq_zero
+#print axioms Imscribing.Millennium.StarkClassNumberLowerBound.algebraMap_smul
+#print axioms Imscribing.Millennium.StarkClassNumberLowerBound.class_eq_unit_det
+#print axioms Imscribing.Millennium.StarkClassNumberLowerBound.coe_eq_omegaCoords
+#print axioms Imscribing.Millennium.StarkClassNumberLowerBound.coef_eq_of_eq
+#print axioms Imscribing.Millennium.StarkClassNumberLowerBound.coord_equations
+#print axioms Imscribing.Millennium.StarkClassNumberLowerBound.coords_mul_alpha
+#print axioms Imscribing.Millennium.StarkClassNumberLowerBound.coords_mul_cast
+#print axioms Imscribing.Millennium.StarkClassNumberLowerBound.emb_prod_emb_omegaCoords
+#print axioms Imscribing.Millennium.StarkClassNumberLowerBound.epsConjReal_2048_val
+#print axioms Imscribing.Millennium.StarkClassNumberLowerBound.epsReal_2048_val
+#print axioms Imscribing.Millennium.StarkClassNumberLowerBound.epsilonUnit_zpow_norm
+#print axioms Imscribing.Millennium.StarkClassNumberLowerBound.exists_unit_band
+#print axioms Imscribing.Millennium.StarkClassNumberLowerBound.h_omega0
+#print axioms Imscribing.Millennium.StarkClassNumberLowerBound.h_omega1
+#print axioms Imscribing.Millennium.StarkClassNumberLowerBound.hasBoundedGenerator_of_classEq
+#print axioms Imscribing.Millennium.StarkClassNumberLowerBound.hcomb_F
+#print axioms Imscribing.Millennium.StarkClassNumberLowerBound.hw
+#print axioms Imscribing.Millennium.StarkClassNumberLowerBound.intCast_algebraMap
+#print axioms Imscribing.Millennium.StarkClassNumberLowerBound.no_bounded_generator_between_distinct_cycles
+#print axioms Imscribing.Millennium.StarkClassNumberLowerBound.norm_ratio_classEq
+#print axioms Imscribing.Millennium.StarkClassNumberLowerBound.realEmbeddingConj_int
+#print axioms Imscribing.Millennium.StarkClassNumberLowerBound.realEmbedding_inj
+#print axioms Imscribing.Millennium.StarkClassNumberLowerBound.realEmbedding_int
+#print axioms Imscribing.Millennium.StarkClassNumberLowerBound.realembConj_epsilonUnit_zpow
+#print axioms Imscribing.Millennium.StarkClassNumberLowerBound.realemb_epsilonUnit_zpow
+#print axioms Imscribing.Millennium.StarkClassNumberLowerBound.roots_mem_aux
