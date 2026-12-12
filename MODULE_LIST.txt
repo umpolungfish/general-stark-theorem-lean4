@@ -88,3 +88,11 @@ Imscribing.YangMills.StrongCouplingDobrushin
 Imscribing.YangMills.StrongCouplingInfVol
 Imscribing.YangMills.UnifiedLattice
 Imscribing.YangMills.Wilson4DOp
+Imscribing.Millennium.SIC2kOrbit
+Imscribing.Millennium.ShintaniBase
+Imscribing.Millennium.ShintaniBarnesAnalytic
+Imscribing.Millennium.ShintaniBarnesLayer3
+Imscribing.Millennium.ShintaniMasterClosure
+Imscribing.Millennium.ShintaniStarkUnit
+Imscribing.Millennium.StarkDirichletClassNumber
+Imscribing.Millennium.StarkTower2k

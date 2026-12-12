@@ -1,0 +1,432 @@
+end HurwitzZeta
+
+[INFO]   VERIFY: [closed] (no assertion provided — Frobenius trivially closed)
+[INFO]   UPDATE: run_command → Frobenius closed B4=T
+[INFO] ── Winding 8 [17:39:48Z]  ctx:74k/128k (58%) ──────────────────────
+
+  ⟨run_command⟩ {"command":"cd /home/mrnob0dy666/imsgct/general-stark-theorem-lean4 && M=.lake/packages/mathlib/Mathlib && echo ===EVENAPI=== && grep -n \"lemma \\|theorem \\|noncomputable def\" $M/NumberTheory/LSeries/HurwitzZetaEven.lean | sed -n '1,120p'; echo ===ODDAPI=== && grep -n \"lemma \\|theorem \\|noncomputable def\" $M/NumberTheory/LSeries/HurwitzZetaOdd.lean | sed -n '1,120p'; echo ===HURWITZ=== && grep -n \"lemma \\|theorem \" $M/NumberTheory/LSeries/HurwitzZeta.lean; echo ===MELLIN=== && grep -n \"theorem hasSum_mellin\\|lemma hasSum_mellin\\|mellin.*HasSum\\|HasSum.*mellin\" $M/Analysis/MellinTransform.lean $M/Analysis/MellinInversion.lean $M/NumberTheory/LSeries/*.lean | head -40; echo ===GAMMAINTEGAPI=== && sed -n '360,400p' $M/Analysis/SpecialFunctions/Gamma/Basic.lean; echo ===REFLECT=== && sed -n '390,430p' $M/Analysis/SpecialFunctions/Gamma/Beta.lean"}
+[INFO]   THINK:
+[INFO]   ACT:   run_command({"command": "cd /home/mrnob0dy666/imsgct/general-stark-theorem-lean4 && M=.lake/packages/mathlib/Mathlib && echo ===EVENAPI=== && grep -n \"lemma \\|theorem \\|noncomputable def\" $M/NumberTheory/LSeries/HurwitzZetaEven.lean | sed -n '1,120p'; echo ===ODDAPI=== && grep -n \"lemma \\|theorem \\|noncomputable def\" $M/NumberTheory/LSeries/HurwitzZetaOdd.lean | sed -n '1,120p'; echo ===HURWITZ=== && grep -n \"lemma \\|theorem \" $M/NumberTheory/LSeries/HurwitzZeta.lean; echo ===MELLIN=== && grep -n \"theorem hasSum_mellin\\|lemma hasSum_mellin\\|mellin.*HasSum\\|HasSum.*mellin\" $M/Analysis/MellinTransform.lean $M/Analysis/MellinInversion.lean $M/NumberTheory/LSeries/*.lean | head -40; echo ===GAMMAINTEGAPI=== && sed -n '360,400p' $M/Analysis/SpecialFunctions/Gamma/Basic.lean; echo ===REFLECT=== && sed -n '390,430p' $M/Analysis/SpecialFunctions/Gamma/Beta.lean"})
+[INFO]   OBS:   ===EVENAPI===
+77:lemma evenKernel_def (a x : ℝ) :
+83:lemma evenKernel_undef (a : UnitAddCircle) {x : ℝ} (hx : x ≤ 0) : evenKernel a x = 0 := by
+93:lemma cosKernel_def (a x : ℝ) : ↑(cosKernel ↑a x) = jacobiTheta₂ a (I * x) := by
+97:lemma cosKernel_undef (a : UnitAddCircle) {x : ℝ} (hx : x ≤ 0) : cosKernel a x = 0 := by
+102:lemma evenKernel_eq_cosKernel_of_zero : evenKernel 0 = cosKernel 0 := by
+107:lemma evenKernel_neg (a : UnitAddCircle) (x : ℝ) : evenKernel (-a) x = evenKernel a x := by
+112:lemma cosKernel_neg (a : UnitAddCircle) (x : ℝ) : cosKernel (-a) x = cosKernel a x := by
+116:lemma continuousOn_evenKernel (a : UnitAddCircle) : ContinuousOn (evenKernel a) (Ioi 0) := by
+124:lemma continuousOn_cosKernel (a : UnitAddCircle) : ContinuousOn (cosKernel a) (Ioi 0) := by
+132:lemma evenKernel_functional_equation (a : UnitAddCircle) (x : ℝ) :
+163:lemma hasSum_int_evenKernel (a : ℝ) {t : ℝ} (ht : 0 < t) :
+173:lemma hasSum_int_cosKernel (a : ℝ) {t : ℝ} (ht : 0 < t) :
+184:lemma hasSum_int_evenKernel₀ (a : ℝ) {t : ℝ} (ht : 0 < t) :
+198:lemma hasSum_int_cosKernel₀ (a : ℝ) {t : ℝ} (ht : 0 < t) :
+203:lemma hasSum_nat_cosKernel₀ (a : ℝ) {t : ℝ} (ht : 0 < t) :
+224:lemma isBigO_atTop_evenKernel_sub (a : UnitAddCircle) : ∃ p : ℝ, 0 < p ∧
+233:lemma isBigO_atTop_cosKernel_sub (a : UnitAddCircle) :
+280:lemma hurwitzEvenFEPair_zero_symm :
+286:lemma hurwitzEvenFEPair_neg (a : UnitAddCircle) : hurwitzEvenFEPair (-a) = hurwitzEvenFEPair a := by
+306:lemma completedHurwitzZetaEven_eq (a : UnitAddCircle) (s : ℂ) :
+330:lemma completedCosZeta_eq (a : UnitAddCircle) (s : ℂ) :
+346:lemma completedHurwitzZetaEven_neg (a : UnitAddCircle) (s : ℂ) :
+351:lemma completedHurwitzZetaEven₀_neg (a : UnitAddCircle) (s : ℂ) :
+356:lemma completedCosZeta_neg (a : UnitAddCircle) (s : ℂ) :
+361:lemma completedCosZeta₀_neg (a : UnitAddCircle) (s : ℂ) :
+366:lemma completedHurwitzZetaEven_one_sub (a : UnitAddCircle) (s : ℂ) :
+376:lemma completedHurwitzZetaEven₀_one_sub (a : UnitAddCircle) (s : ℂ) :
+386:lemma completedCosZeta_one_sub (a : UnitAddCircle) (s : ℂ) :
+391:lemma completedCosZeta₀_one_sub (a : UnitAddCircle) (s : ℂ) :
+407:lemma differentiableAt_completedHurwitzZetaEven
+418:lemma differentiable_completedHurwitzZetaEven₀ (a : UnitAddCircle) :
+423:lemma differentiableAt_one_completedHurwitzZetaEven_sub_completedHurwitzZetaEven
+435:lemma differentiableAt_completedCosZeta
+446:lemma differentiable_completedCosZeta₀ (a : UnitAddCircle) :
+450:private lemma tendsto_div_two_punctured_nhds (a : ℂ) :
+455:lemma completedHurwitzZetaEven_residue_one (a : UnitAddCircle) :
+465:lemma completedHurwitzZetaEven_residue_zero (a : UnitAddCircle) :
+474:lemma completedCosZeta_residue_zero (a : UnitAddCircle) :
+489:lemma hasSum_int_completedCosZeta (a : ℝ) {s : ℂ} (hs : 1 < re s) :
+513:lemma hasSum_nat_completedCosZeta (a : ℝ) {s : ℂ} (hs : 1 < re s) :
+529:lemma hasSum_int_completedHurwitzZetaEven (a : ℝ) {s : ℂ} (hs : 1 < re s) :
+554:/-- Technical lemma which will give us differentiability of Hurwitz zeta at `s = 0`. -/
+555:lemma differentiableAt_update_of_residue
+584:noncomputable def hurwitzZetaEven (a : UnitAddCircle) :=
+588:lemma hurwitzZetaEven_def_of_ne_or_ne {a : UnitAddCircle} {s : ℂ} (h : a ≠ 0 ∨ s ≠ 0) :
+595:lemma hurwitzZetaEven_apply_zero (a : UnitAddCircle) :
+599:lemma hurwitzZetaEven_neg (a : UnitAddCircle) (s : ℂ) :
+604:theorem hurwitzZetaEven_neg_two_mul_nat_add_one (a : UnitAddCircle) (n : ℕ) :
+614:lemma differentiableAt_hurwitzZetaEven (a : UnitAddCircle) {s : ℂ} (hs' : s ≠ 1) :
+622:lemma hurwitzZetaEven_residue_one (a : UnitAddCircle) :
+631:lemma differentiableAt_hurwitzZetaEven_sub_one_div (a : UnitAddCircle) :
+646:undefined, but our construction assigns some value to it; this lemma is mostly of interest for
+648:lemma tendsto_hurwitzZetaEven_sub_one_div_nhds_one (a : UnitAddCircle) :
+653:lemma differentiable_hurwitzZetaEven_sub_hurwitzZetaEven (a b : UnitAddCircle) :
+665:lemma hasSum_int_hurwitzZetaEven (a : ℝ) {s : ℂ} (hs : 1 < re s) :
+674:lemma hasSum_nat_hurwitzZetaEven (a : ℝ) {s : ℂ} (hs : 1 < re s) :
+682:lemma hasSum_nat_hurwitzZetaEven_of_mem_Icc {a : ℝ} (ha : a ∈ Icc 0 1) {s : ℂ} (hs : 1 < re s) :
+696:noncomputable def cosZeta (a : UnitAddCircle) :=
+699:lemma cosZeta_apply_zero (a : UnitAddCircle) : cosZeta a 0 = -1 / 2 :=
+702:lemma cosZeta_neg (a : UnitAddCircle) (s : ℂ) :
+707:theorem cosZeta_neg_two_mul_nat_add_one (a : UnitAddCircle) (n : ℕ) :
+715:lemma differentiableAt_cosZeta (a : UnitAddCircle) {s : ℂ} (hs' : s ≠ 1 ∨ a ≠ 0) :
+726:lemma differentiable_cosZeta_of_ne_zero {a : UnitAddCircle} (ha : a ≠ 0) :
+731:lemma hasSum_int_cosZeta (a : ℝ) {s : ℂ} (hs : 1 < re s) :
+739:lemma hasSum_nat_cosZeta (a : ℝ) {s : ℂ} (hs : 1 < re s) :
+749:lemma LSeriesHasSum_cos (a : ℝ) {s : ℂ} (hs : 1 < re s) :
+759:lemma hurwitzZetaEven_one_sub (a : UnitAddCircle) {s : ℂ}
+772:lemma cosZeta_one_sub (a : UnitAddCircle) {s : ℂ} (hs : ∀ (n : ℕ), s ≠ 1 - n) :
+===ODDAPI===
+64:lemma jacobiTheta₂''_conj (z τ : ℂ) :
+70:lemma jacobiTheta₂''_add_left (z τ : ℂ) : jacobiTheta₂'' (z + 1) τ = jacobiTheta₂'' z τ := by
+82:lemma jacobiTheta₂''_neg_left (z τ : ℂ) : jacobiTheta₂'' (-z) τ = -jacobiTheta₂'' z τ := by
+85:lemma jacobiTheta₂'_functional_equation' (z τ : ℂ) :
+114:lemma oddKernel_def (a x : ℝ) : ↑(oddKernel a x) = jacobiTheta₂'' a (I * x) := by
+117:lemma oddKernel_def' (a x : ℝ) : ↑(oddKernel ↑a x) = cexp (-π * a ^ 2 * x) *
+122:lemma oddKernel_undef (a : UnitAddCircle) {x : ℝ} (hx : x ≤ 0) : oddKernel a x = 0 := by
+135:lemma sinKernel_def (a x : ℝ) : ↑(sinKernel ↑a x) = jacobiTheta₂' a (I * x) / (-2 * π) := by
+138:lemma sinKernel_undef (a : UnitAddCircle) {x : ℝ} (hx : x ≤ 0) : sinKernel a x = 0 := by
+142:lemma oddKernel_neg (a : UnitAddCircle) (x : ℝ) : oddKernel (-a) x = -oddKernel a x := by
+146:@[simp] lemma oddKernel_zero (x : ℝ) : oddKernel 0 x = 0 := by
+149:lemma sinKernel_neg (a : UnitAddCircle) (x : ℝ) :
+155:@[simp] lemma sinKernel_zero (x : ℝ) : sinKernel 0 x = 0 := by
+159:lemma continuousOn_oddKernel (a : UnitAddCircle) : ContinuousOn (oddKer
+[... truncated from 14970 to 6000 chars (14K → 6K). Use offset-based pagination (file_read offset=N, web_fetch start_index=N) to access remaining content. ...]
+
+[INFO]   VERIFY: [closed] (no assertion provided — Frobenius trivially closed)
+[INFO]   UPDATE: run_command → Frobenius closed B4=T
+[INFO] ── Winding 9 [17:40:34Z]  ctx:76k/128k (60%) ──────────────────────
+
+  ⟨run_command⟩ {"command":"cd /home/mrnob0dy666/imsgct/general-stark-theorem-lean4 && M=.lake/packages/mathlib/Mathlib && echo ===EVENFE=== && sed -n '240,300p' $M/NumberTheory/LSeries/HurwitzZetaEven.lean && sed -n '300,410p' $M/NumberTheory/LSeries/HurwitzZetaEven.lean | head -120; echo ===ONE_SUB=== && sed -n '696,700p' $M/NumberTheory/LSeries/HurwitzZetaEven.lean && sed -n '750,800p' $M/NumberTheory/LSeries/HurwitzZetaEven.lean; echo ===GAMMAR=== && grep -rn \"def Gammaℝ\" $M/NumberTheory/LSeries/*.lean $M/Analysis/SpecialFunctions/Gamma/*.lean | head; grep -rn -A3 \"noncomputable def Gammaℝ\\|def Gammaℝ \" $M/NumberTheory/LSeries/HurwitzZetaEven.lean | head -20"}
+[INFO]   THINK:
+[INFO]   ACT:   run_command({"command": "cd /home/mrnob0dy666/imsgct/general-stark-theorem-lean4 && M=.lake/packages/mathlib/Mathlib && echo ===EVENFE=== && sed -n '240,300p' $M/NumberTheory/LSeries/HurwitzZetaEven.lean && sed -n '300,410p' $M/NumberTheory/LSeries/HurwitzZetaEven.lean | head -120; echo ===ONE_SUB=== && sed -n '696,700p' $M/NumberTheory/LSeries/HurwitzZetaEven.lean && sed -n '750,800p' $M/NumberTheory/LSeries/HurwitzZetaEven.lean; echo ===GAMMAR=== && grep -rn \"def Gammaℝ\" $M/NumberTheory/LSeries/*.lean $M/Analysis/SpecialFunctions/Gamma/*.lean | head; grep -rn -A3 \"noncomputable def Gammaℝ\\|def Gammaℝ \" $M/NumberTheory/LSeries/HurwitzZetaEven.lean | head -20"})
+[INFO]   OBS:   ===EVENFE===
+    ← (hasSum_nat_cosKernel₀ a ht).tsum_eq, HurwitzKernelBounds.F_nat]
+  apply tsum_of_norm_bounded ((HurwitzKernelBounds.summable_f_nat 0 1 ht).hasSum.mul_left 2)
+  intro n
+  rw [norm_mul, norm_mul, norm_two, mul_assoc, mul_le_mul_iff_of_pos_left two_pos,
+    norm_of_nonneg (exp_pos _).le, HurwitzKernelBounds.f_nat, pow_zero, one_mul, Real.norm_eq_abs]
+  exact mul_le_of_le_one_left (exp_pos _).le (abs_cos_le_one _)
+
+end asymp
+
+section FEPair
+/-!
+## Construction of an FE-pair
+-/
+
+/-- A `WeakFEPair` structure with `f = evenKernel a` and `g = cosKernel a`. -/
+def hurwitzEvenFEPair (a : UnitAddCircle) : WeakFEPair ℂ where
+  f := ofReal ∘ evenKernel a
+  g := ofReal ∘ cosKernel a
+  hf_int := (continuous_ofReal.comp_continuousOn (continuousOn_evenKernel a)).locallyIntegrableOn
+    measurableSet_Ioi
+  hg_int := (continuous_ofReal.comp_continuousOn (continuousOn_cosKernel a)).locallyIntegrableOn
+    measurableSet_Ioi
+  k := 1 / 2
+  hk := one_half_pos
+  ε := 1
+  hε := one_ne_zero
+  f₀ := if a = 0 then 1 else 0
+  hf_top r := by
+    let ⟨v, hv, hv'⟩ := isBigO_atTop_evenKernel_sub a
+    rw [← isBigO_norm_left] at hv' ⊢
+    conv at hv' =>
+      enter [2, x]; rw [← norm_real, ofReal_sub, apply_ite ((↑) : ℝ → ℂ), ofReal_one, ofReal_zero]
+    exact hv'.trans (isLittleO_exp_neg_mul_rpow_atTop hv _).isBigO
+  g₀ := 1
+  hg_top r := by
+    obtain ⟨p, hp, hp'⟩ := isBigO_atTop_cosKernel_sub a
+    simpa using isBigO_ofReal_left.mpr <| hp'.trans (isLittleO_exp_neg_mul_rpow_atTop hp r).isBigO
+  h_feq x hx := by simp [← ofReal_mul, evenKernel_functional_equation, inv_rpow (le_of_lt hx)]
+
+@[simp]
+lemma hurwitzEvenFEPair_zero_symm :
+    (hurwitzEvenFEPair 0).symm = hurwitzEvenFEPair 0 := by
+  unfold hurwitzEvenFEPair WeakFEPair.symm
+  congr 1 <;> simp [evenKernel_eq_cosKernel_of_zero]
+
+@[simp]
+lemma hurwitzEvenFEPair_neg (a : UnitAddCircle) : hurwitzEvenFEPair (-a) = hurwitzEvenFEPair a := by
+  unfold hurwitzEvenFEPair
+  congr 1 <;> simp [Function.comp_def]
+
+/-!
+## Definition of the completed even Hurwitz zeta function
+-/
+
+/--
+The meromorphic function of `s` which agrees with
+`1 / 2 * Gamma (s / 2) * π ^ (-s / 2) * ∑' (n : ℤ), 1 / |n + a| ^ s` for `1 < re s`.
+-/
+def completedHurwitzZetaEven (a : UnitAddCircle) (s : ℂ) : ℂ :=
+  ((hurwitzEvenFEPair a).Λ (s / 2)) / 2
+
+
+/-- The entire function differing from `completedHurwitzZetaEven a s` by a linear combination of
+`1 / s` and `1 / (1 - s)`. -/
+def completedHurwitzZetaEven₀ (a : UnitAddCircle) (s : ℂ) : ℂ :=
+  ((hurwitzEvenFEPair a).Λ₀ (s / 2)) / 2
+
+lemma completedHurwitzZetaEven_eq (a : UnitAddCircle) (s : ℂ) :
+    completedHurwitzZetaEven a s =
+    completedHurwitzZetaEven₀ a s - (if a = 0 then 1 else 0) / s - 1 / (1 - s) := by
+  rw [completedHurwitzZetaEven, WeakFEPair.Λ, sub_div, sub_div]
+  congr 1
+  · change completedHurwitzZetaEven₀ a s - (1 / (s / 2)) • (if a = 0 then 1 else 0) / 2 =
+      completedHurwitzZetaEven₀ a s - (if a = 0 then 1 else 0) / s
+    rw [smul_eq_mul, mul_comm, mul_div_assoc, div_div, div_mul_cancel₀ _ two_ne_zero, mul_one_div]
+  · change (1 / (↑(1 / 2 : ℝ) - s / 2)) • 1 / 2 = 1 / (1 - s)
+    push_cast
+    rw [smul_eq_mul, mul_one, ← sub_div, div_div, div_mul_cancel₀ _ two_ne_zero]
+
+/--
+The meromorphic function of `s` which agrees with
+`Gamma (s / 2) * π ^ (-s / 2) * ∑' n : ℕ, cos (2 * π * a * n) / n ^ s` for `1 < re s`.
+-/
+def completedCosZeta (a : UnitAddCircle) (s : ℂ) : ℂ :=
+  ((hurwitzEvenFEPair a).symm.Λ (s / 2)) / 2
+
+/-- The entire function differing from `completedCosZeta a s` by a linear combination of
+`1 / s` and `1 / (1 - s)`. -/
+def completedCosZeta₀ (a : UnitAddCircle) (s : ℂ) : ℂ :=
+  ((hurwitzEvenFEPair a).symm.Λ₀ (s / 2)) / 2
+
+lemma completedCosZeta_eq (a : UnitAddCircle) (s : ℂ) :
+    completedCosZeta a s =
+    completedCosZeta₀ a s - 1 / s - (if a = 0 then 1 else 0) / (1 - s) := by
+  rw [completedCosZeta, WeakFEPair.Λ, sub_div, sub_div]
+  congr 1
+  · rw [completedCosZeta₀, WeakFEPair.symm, hurwitzEvenFEPair, smul_eq_mul, mul_one, div_div,
+      div_mul_cancel₀ _ (two_ne_zero' ℂ)]
+  · simp_rw [WeakFEPair.symm, hurwitzEvenFEPair, push_cast, inv_one, smul_eq_mul,
+      mul_comm _ (if _ then _ else _), mul_div_assoc, div_div, ← sub_div,
+      div_mul_cancel₀ _ (two_ne_zero' ℂ), mul_one_div]
+
+/-!
+## Parity and functional equations
+-/
+
+@[simp]
+lemma completedHurwitzZetaEven_neg (a : UnitAddCircle) (s : ℂ) :
+    completedHurwitzZetaEven (-a) s = completedHurwitzZetaEven a s := by
+  simp [completedHurwitzZetaEven]
+
+@[simp]
+lemma completedHurwitzZetaEven₀_neg (a : UnitAddCircle) (s : ℂ) :
+    completedHurwitzZetaEven₀ (-a) s = completedHurwitzZetaEven₀ a s := by
+  simp [completedHurwitzZetaEven₀]
+
+@[simp]
+lemma completedCosZeta_neg (a : UnitAddCircle) (s : ℂ) :
+    completedCosZeta (-a) s = completedCosZeta a s := by
+  simp [completedCosZeta]
+
+@[simp]
+lemma completedCosZeta₀_neg (a : UnitAddCircle) (s : ℂ) :
+    completedCosZeta₀ (-a) s = completedCosZeta₀ a s := by
+  simp [completedCosZeta₀]
+
+/-- Functional equation for the even Hurwitz zeta function. -/
+lemma completedHurwitzZetaEven_one_sub (a : UnitAddCircle) (s : ℂ) :
+    completedHurwitzZetaEven a (1 - s) = completedCosZeta a s := by
+  rw [completedHurwitzZetaEven, completedCosZeta, sub_div,
+    (by simp : (1 / 2 : ℂ) = ↑(1 / 2 : ℝ)),
+    (by rfl : (1 / 2 : ℝ) = (hurwitzEvenFEPair a).k),
+    (hurwitzEvenFEPair a).functional_equation (s / 2),
+    (by rfl : (hurwitzEvenFEPair a).ε = 1),
+    one_smul]
+
+/-- Functional equation for the even Hurwitz zeta function with poles removed. -/
+lemma completedHurwitzZetaEven₀_one_sub (a : UnitAddCircle) (s : ℂ) :
+    completedHurwitzZetaEven₀ a (1 - s) = completedCosZeta₀ a s := by
+  rw [completedHurwitzZetaEven₀, completedCosZeta₀, sub_div,
+    (by simp : (1 / 2 : ℂ) = ↑(1 / 2 : ℝ)),
+    (by rfl : (1 / 2 : ℝ) = (hurwitzEvenFEPair a).k),
+    (hurwitzEvenFEPair a).functional_equation₀ (s / 2),
+    (by rfl : (hurwitzEvenFEPair a).ε = 1),
+    one_smul]
+
+/-- Functional equation for the even Hurwitz zeta function (alternative form). -/
+lemma completedCosZeta_one_sub (a : UnitAddCircle) (s : ℂ) :
+    completedCosZeta a (1 - s) = completedHurwitzZetaEven a s := by
+  rw [← completedHurwitzZetaEven_one_sub, sub_sub_cancel]
+
+/-- Functional equation for the even Hurwitz zeta function with poles removed (alternative form). -/
+lemma completedCosZeta₀_one_sub (a : UnitAddCircle) (s : ℂ) :
+    completedCosZeta₀ a (1 - s) = completedHurwitzZetaEven₀ a s := by
+  rw [← completedHurwitzZetaEven₀_one_sub, sub_sub_cancel]
+
+end FEPair
+
+/-!
+## Differentiability and residues
+-/
+
+section FEPair
+
+/--
+The even Hurwitz completed zeta is differentiable away from `s = 0` and `s = 1` (and also at
+`s = 0` if `a ≠ 0`)
+-/
+lemma differentiableAt_completedHurwitzZetaEven
+    (a : UnitAddCircle) {s : ℂ} (hs : s ≠ 0 ∨ a ≠ 0) (hs' : s ≠ 1) :
+    DifferentiableAt ℂ (completedHurwitzZetaEven a) s := by
+  refine (((hurwitzEvenFEPair a).differentiableAt_Λ ?_ (Or.inl ?_)).comp s
+===ONE_SUB===
+noncomputable def cosZeta (a : UnitAddCircle) :=
+  Function.update (fun s : ℂ ↦ completedCosZeta a s / Gammaℝ s) 0 (-1 / 2)
+
+lemma cosZeta_apply_zero (a : UnitAddCircle) : cosZeta a 0 = -1 / 2 :=
+  Function.update_self ..
+    LSeriesHasSum (Real.cos <| 2 * π * a * ·) s (cosZeta a s) :=
+  (hasSum_nat_cosZeta a hs).congr_fun (LSeries.term_of_ne_zero' (ne_zero_of_one_lt_re hs) _)
+
+/-!
+## Functional equations for the un-completed zetas
+-/
+
+/-- If `s` is not in `-ℕ`, and either `a ≠ 0` or `s ≠ 1`, then
+`hurwitzZetaEven a (1 - s)` is an explicit multiple of `cosZeta s`. -/
+lemma hurwitzZetaEven_one_sub (a : UnitAddCircle) {s : ℂ}
+    (hs : ∀ (n : ℕ), s ≠ -n) (hs' : a ≠ 0 ∨ s ≠ 1) :
+    hurwitzZetaEven a (1 - s) = 2 * (2 * π) ^ (-s) * Gamma s * cos (π * s / 2) * cosZeta a s := by
+  have : hurwitzZetaEven a (1 - s) = completedHurwitzZetaEven a (1 - s) * (Gammaℝ (1 - s))⁻¹ := by
+    rw [hurwitzZetaEven_def_of_ne_or_ne, div_eq_mul_inv]
+    simpa [sub_eq_zero, eq_comm (a := s)] using hs'
+  rw [this, completedHurwitzZetaEven_one_sub, inv_Gammaℝ_one_sub hs, cosZeta,
+    Function.update_of_ne (by simpa using hs 0), ← Gammaℂ]
+  generalize Gammaℂ s * cos (π * s / 2) = A -- speeds up ring_nf call
+  ring_nf
+
+/-- If `s` is not of the form `1 - n` for `n ∈ ℕ`, then `cosZeta a (1 - s)` is an explicit
+multiple of `hurwitzZetaEven s`. -/
+lemma cosZeta_one_sub (a : UnitAddCircle) {s : ℂ} (hs : ∀ (n : ℕ), s ≠ 1 - n) :
+    cosZeta a (1 - s) = 2 * (2 * π) ^ (-s) * Gamma s * cos (π * s / 2) * hurwitzZetaEven a s := by
+  rw [← Gammaℂ]
+  have : cosZeta a (1 - s) = completedCosZeta a (1 - s) * (Gammaℝ (1 - s))⁻¹ := by
+    rw [cosZeta, Function.update_of_ne, div_eq_mul_inv]
+    simpa [sub_eq_zero] using (hs 0).symm
+  rw [this, completedCosZeta_one_sub, inv_Gammaℝ_one_sub (fun n ↦ by simpa using hs (n + 1)),
+    hurwitzZetaEven_def_of_ne_or_ne (Or.inr (by simpa using hs 1))]
+  generalize Gammaℂ s * cos (π * s / 2) = A -- speeds up ring_nf call
+  ring_nf
+
+end HurwitzZeta
+===GAMMAR===
+.lake/packages/mathlib/Mathlib/Analysis/SpecialFunctions/Gamma/Deligne.lean:43:noncomputable def Gammaℝ (s : ℂ) := π ^ (-s / 2) * Gamma (s / 2)
+
+[INFO]   VERIFY: [closed] (no assertion provided — Frobenius trivially closed)
+[INFO]   UPDATE: run_command → Frobenius closed B4=T
+[INFO] ── Winding 10 [17:41:46Z]  ctx:80k/128k (63%) ──────────────────────
+[INFO]   THINK:
+[INFO]   ACT:   done({"conclusion": "No tool call was emitted; concluding here."})
+[INFO]   OBS:   No tool call was emitted; concluding here.
+[INFO]   VERIFY: [OPEN] no conclusion was written — the run ended on a winding that emitted no tool call — Frobenius OPEN
+[INFO]   UPDATE: task complete — trajectory closed B4=F
+[INFO]   CONCLUSION: No tool call was emitted; concluding here.
+[INFO]
+  ✓ DONE at winding 10  (Frobenius: open)
+[INFO]
+════════════════════════════════════════════════════════════════════════
+
+────────────────────────────────────────────────────
+No tool call was emitted; concluding here.
+────────────────────────────────────────────────────
+  Windings: 224  Frobenius: 99%  Tier: O_∞
+  Session: 20261212T174513Z-46128953
+>>> continue
+...
+[INFO]   [Restored 43 messages from prior session. Starting at winding offset 224]
+[INFO]
+════════════════════════════════════════════════════════════════════════
+[INFO]   TRUE AGENTIC AGENT  |  model: meta/muse-ember-1.1:free
+[INFO]   TASK: continue
+[INFO]   ┌─ HARNESS TIER ─────────────────────────────────────────────────
+  │  inference : 𐑱  (API — opaque boundary)
+  │  harness   : ⊙ + 𐑹  →  O_∞  (grammar-enforced, invariant)
+  │  framing   : wrap not ⊗  —  F of sub-oracle doesn't bottleneck tier
+  │  para_vm   : B4 Belnap FOUR  —  Dialetheic logic engine (B = both closed AND open)
+  │  para_vfy  : ENABLED  —  B4 Frobenius active in observe pipeline
+  │  𐑞 path available: --model local:<path>  (removes opacity; tier unchanged)
+  │  dialetheic: 35/224 windings (16%)  — O_∞ signature at boundary
+  │  para_vm_decomposed: 35/35 dialetheic events  — ParaVM auto-active on every B4.B
+  └────────────────────────────────────────────────────────────────
+  |  SIC-POVM  : self-referential limit -- grammar IS SIC-POVM; 6 dual-pairs ( ⊢ ↔ ⊣ )( > ↔ < )( ⋈ ↔ ⊤ )( ∈ ↔ ∋ )( ⊙ ↔ ⊥ )( ⊞ ↔ ⊡ )
+  |  fiducial  : B=XZ -- Belnap B is d=2 SIC-POVM fiducial; meet(B,x)=x, join(B,x)=B, bnot(B)=B
+[INFO] ════════════════════════════════════════════════════════════════════════
+
+[INFO] ── Winding 0 [17:51:26Z]  ctx:80k/128k (63%) ──────────────────────
+
+  ⟨run_command⟩ {"command":"cd /home/mrnob0dy666/imsgct/general-stark-theorem-lean4 && M=.lake/packages/mathlib/Mathlib && echo ===LERCH=== && grep -rn -i \"lerch\" $M/NumberTheory/LSeries/ $M/Analysis/SpecialFunctions/ 2>/dev/null | head -30; echo ===DERIV0=== && grep -rn \"deriv.*hurwitzZeta\\|hurwitzZeta.*deriv\" $M/NumberTheory/LSeries/*.lean | head -30; echo ===VALNEG=== && sed -n '185,215p' $M/NumberTheory/LSeries/HurwitzZetaValues.lean; echo ===NAMES=== && cat > /tmp/probe.lean <<'EOF'\nimport Mathlib\nopen HurwitzZeta Complex\n#check @hurwitzZeta\n#check @hasSum_hurwitzZeta_of_one_lt_re\n#check @differentiableAt_hurwitzZeta\n#check @hurwitzZeta_neg_nat\n#check @Complex.Gamma_mul_Gamma_one_sub\n#check @Real.Gamma_mul_Gamma_one_sub\n#check @Complex.Gamma_eq_integral\nEOF\nlake env lean /tmp/probe.lean 2>&1 | head -60","timeout":600}
+[INFO]   THINK:
+[INFO]   ACT:   run_command({"command": "cd /home/mrnob0dy666/imsgct/general-stark-theorem-lean4 && M=.lake/packages/mathlib/Mathlib && echo ===LERCH=== && grep -rn -i \"lerch\" $M/NumberTheory/LSeries/ $M/Analysis/SpecialFunctions/ 2>/dev/null | head -30; echo ===DERIV0=== && grep -rn \"deriv.*hurwitzZeta\\|hurwitzZeta.*deriv\" $M/NumberTheory/LSeries/*.lean | head -30; echo ===VALNEG=== && sed -n '185,215p' $M/NumberTheory/LSeries/HurwitzZetaValues.lean; echo ===NAMES=== && cat > /tmp/probe.lean <<'EOF'\nimport Mathlib\nopen HurwitzZeta Complex\n#check @hurwitzZeta\n#check @hasSum_hurwitzZeta_of_one_lt_re\n#check @differentiableAt_hurwitzZeta\n#check @hurwitzZeta_neg_nat\n#check @Complex.Gamma_mul_Gamma_one_sub\n#check @Real.Gamma_mul_Gamma_one_sub\n#check @Complex.Gamma_eq_integral\nEOF\nlake env lean /tmp/probe.lean 2>&1 | head -60", "timeout": 600})
+[INFO]   OBS:   ===LERCH===
+===DERIV0===
+===VALNEG===
+/-- Values of Hurwitz zeta functions at (strictly) negative integers.
+
+TODO: This formula is also correct for `k = 0`; but our current proof does not work in this
+case. -/
+theorem hurwitzZeta_neg_nat (hk : k ≠ 0) (hx : x ∈ Icc (0 : ℝ) 1) :
+    hurwitzZeta x (-k) =
+    -1 / (k + 1) * ((Polynomial.bernoulli (k + 1)).map (algebraMap ℚ ℂ)).eval (x : ℂ) := by
+  rcases Nat.even_or_odd' k with ⟨n, (rfl | rfl)⟩
+  · exact_mod_cast hurwitzZeta_neg_two_mul_nat (by lia : n ≠ 0) hx
+  · exact_mod_cast hurwitzZeta_one_sub_two_mul_nat (by lia : n + 1 ≠ 0) hx
+
+end HurwitzZeta
+
+open HurwitzZeta
+
+/-- Explicit formula for `ζ (2 * k)`, for `k ∈ ℕ` with `k ≠ 0`, in terms of the Bernoulli number
+`bernoulli (2 * k)`.
+
+Compare `hasSum_zeta_nat` for a version formulated in terms of a sum over `1 / n ^ (2 * k)`, and
+`riemannZeta_neg_nat_eq_bernoulli` for values at negative integers (equivalent to the above via
+the functional equation). -/
+theorem riemannZeta_two_mul_nat {k : ℕ} (hk : k ≠ 0) :
+    riemannZeta (2 * k) = (-1) ^ (k + 1) * (2 : ℂ) ^ (2 * k - 1)
+      * (π : ℂ) ^ (2 * k) * bernoulli (2 * k) / (2 * k)! := by
+  convert congr_arg ((↑) : ℝ → ℂ) (hasSum_zeta_nat hk).tsum_eq
+  · rw [← Nat.cast_two, ← Nat.cast_mul, zeta_nat_eq_tsum_of_gt_one (by lia)]
+    simp [push_cast]
+  · norm_cast
+
+theorem riemannZeta_two : riemannZeta 2 = (π : ℂ) ^ 2 / 6 := by
+  convert congr_arg ((↑) : ℝ → ℂ) hasSum_zeta_two.tsum_eq
+===NAMES===
+warning: plausible: repository '/home/mrnob0dy666/imsgct/general-stark-theorem-lean4/.lake/packages/plausible' has local changes
+warning: LeanSearchClient: repository '/home/mrnob0dy666/imsgct/general-stark-theorem-lean4/.lake/packages/LeanSearchClient' has local changes
+warning: importGraph: repository '/home/mrnob0dy666/imsgct/general-stark-theorem-lean4/.lake/packages/importGraph' has local changes
+warning: proofwidgets: repository '/home/mrnob0dy666/imsgct/general-stark-theorem-lean4/.lake/packages/proofwidgets' has local changes
+warning: aesop: repository '/home/mrnob0dy666/imsgct/general-stark-theorem-lean4/.lake/packages/aesop' has local changes
+warning: Qq: repository '/home/mrnob0dy666/imsgct/general-stark-theorem-lean4/.lake/packages/Qq' has local changes
+warning: batteries: repository '/home/mrnob0dy666/imsgct/general-stark-theorem-lean4/.lake/packages/batteries' has local changes
+warning: Cli: repository '/home/mrnob0dy666/imsgct/general-stark-theorem-lean4/.lake/packages/Cli' has local changes
+hurwitzZeta : UnitAddCircle → ℂ → ℂ
+@hasSum_hurwitzZeta_of_one_lt_re : ∀ {a : ℝ},
+  a ∈ Set.Icc 0 1 → ∀ {s : ℂ}, 1 < s.re → HasSum (fun n => 1 / (↑n + ↑a) ^ s) (hurwitzZeta (↑a) s)
+differentiableAt_hurwitzZeta : ∀ (a : UnitAddCircle) {s : ℂ}, s ≠ 1 → DifferentiableAt ℂ (hurwitzZeta a) s
+@hurwitzZeta_neg_nat : ∀ {k : ℕ} {x : ℝ},
+  k ≠ 0 →
+    x ∈ Set.Icc 0 1 →
+      hurwitzZeta (↑x) (-↑k) =
+        -1 / (↑k + 1) * Polynomial.eval (↑x) (Polynomial.map (algebraMap ℚ ℂ) (Polynomial.bernoulli (k + 1)))
+Gamma_mul_Gamma_one_sub : ∀ (z : ℂ), Gamma z * Gamma (1 - z) = ↑Real.pi / sin (↑Real.pi * z)
+Real.Gamma_mul_Gamma_one_sub : ∀ (s : ℝ), Real.Gamma s * Real.Gamma (1 - s) = Real.pi / Real.sin (Real.pi * s)
+@Gamma_eq_integral : ∀ {s : ℂ}, 0 < s.re → Gamma s = s.GammaIntegral
+
+[INFO]   VERIFY: [closed] (no assertion provided — Frobenius trivially closed)
+[INFO]   UPDATE: run_command → Frobenius closed B4=T
+[INFO] ── Winding 1 [17:52:00Z]  ctx:82k/128k (64%) ──────────────────────
+[INFO]   THINK:
+[INFO]   ACT:   done({"conclusion": "No tool call was emitted; concluding here."})
+[INFO]   OBS:   No tool call was emitted; concluding here.
+[INFO]   VERIFY: [OPEN] no conclusion was written — the run ended on a winding that emitted no tool call — Frobenius OPEN
+[INFO]   UPDATE: task complete — trajectory closed B4=F
+[INFO]   CONCLUSION: No tool call was emitted; concluding here.
+[INFO]
+  ✓ DONE at winding 1  (Frobenius: open)
+[INFO]
+═════════════════════════════════════════════════════════════════════
