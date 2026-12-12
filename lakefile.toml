@@ -24,7 +24,7 @@ weak.linter.flexible = false
 
 [[require]]
 name = "mathlib"
-path = ".lake/packages/mathlib"
+path = "vendor/mathlib"
 
 [[lean_lib]]
 name = "Imscribing"

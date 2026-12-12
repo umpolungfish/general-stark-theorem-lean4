@@ -243,5 +243,11 @@ theorem package_eps_eq_pellUnit_eleven :
 
 #print axioms package_eps_eq_pellUnit_eleven
 
+#print axioms RealQuadraticPackage.residue_value
+#print axioms dirichlet_class_number_formula
+#print axioms stark_general_kronecker_closure
+#print axioms hfact4190205
+#print axioms classNumber_F_eq_64
+#print axioms package_eps_eq_pellUnit_eleven
 
 end Imscribing.Millennium.StarkGeneral
