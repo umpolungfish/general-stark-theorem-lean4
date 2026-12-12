@@ -1198,7 +1198,7 @@
           <span class="sep" aria-hidden="true">·</span>
           <span>Mathlib</span>
           <span class="sep" aria-hidden="true">·</span>
-          <span>1,960 Theorems Axiom-Audited</span>
+          <span>Full Kernel Closure · 0 sorryAx</span>
           <span class="sep" aria-hidden="true">·</span>
           <span>Apache 2.0</span>
         </div>
@@ -1209,6 +1209,18 @@
           Class number, zeta factorization, and the Kronecker limit identity for
           $\mathbb{Q}(\sqrt{4190205})$: a Lean 4 + Mathlib formalization.
         </p>
+
+        <div class="proposition" style="margin-top: 1.5rem">
+          <p>
+            <span class="prop-lead">Closure level: kernel-closed. </span>
+            The Stark payload below is checked with <strong>no hypotheses and no
+            <code class="inline-code">sorryAx</code></strong>. Across the full 87-file
+            library, 1,944 of 1,960 printed theorems close within Lean's standard five
+            axioms; the only residue is quarantined to 16 named SIC-interface theorems
+            that still depend on 15 explicitly declared interface axioms (see
+            <a href="#audit" class="archival-link mono">Axiomatic Audit</a>).
+          </p>
+        </div>
 
         <div class="hero-links">
           <a
@@ -1295,7 +1307,10 @@
                 takes <strong>no hypotheses</strong> and returns, as a single
                 kernel-checked conjunction, the complete rank-1 abelian Stark
                 payload over $\mathbb{Q}$ at the real quadratic field
-                $F = \mathbb{Q}(\sqrt{4190205})$.
+                $F = \mathbb{Q}(\sqrt{4190205})$. At library scale this closes at kernel level
+                with zero <code class="inline-code">sorryAx</code>: every printed theorem is
+                kernel-checked, 1,944 within the standard five axioms and only 16
+                SIC-interface theorems carrying the 15 declared interface axioms.
               </p>
             </div>
 
@@ -1900,7 +1915,7 @@ lake build Imscribing   # 8,114 jobs, 0 sorries, axiom footprints printed</code>
               <div><dt>Total Modules</dt><dd class="tabular-nums">87 (40 Stark)</dd></div>
               <div><dt>Build Jobs</dt><dd class="tabular-nums">8,114</dd></div>
               <div><dt>Sorries</dt><dd class="green tabular-nums">0</dd></div>
-              <div><dt>Axiom Audit</dt><dd>1,960 thms · no sorryAx</dd></div>
+              <div><dt>Axiom Audit</dt><dd>1,944 std-five · 16 residue</dd></div>
             </dl>
           </div>
 
