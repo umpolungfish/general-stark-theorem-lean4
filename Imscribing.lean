@@ -9,6 +9,7 @@ import Imscribing.Millennium.ClinkStarkBridge
 import Imscribing.Millennium.D2048RayModulus
 import Imscribing.Millennium.GrammarSICPOVM_ZaunerBridge
 import Imscribing.Millennium.GrammarUniversalDualFrameSICPOVM
+import Imscribing.Hilbert12MixedBridge
 import Imscribing.Millennium.LFuncDerivZero
 import Imscribing.Millennium.LSeriesConv
 import Imscribing.Millennium.LValOne
