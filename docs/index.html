@@ -1657,7 +1657,7 @@ depends on axioms: [<span class="ax">propext</span>, <span class="ax">Classical.
               compiler-trust axioms for kernel-certified numerical evaluation, nothing
               more. The audit-gate restatements themselves depend only on
               $[\mathrm{propext}, \mathrm{Classical.choice}, \mathrm{Quot.sound}]$.
-              There are zero <code class="inline-code">sorry</code>s in the tree, and no <code class="inline-code">sorryAx</code> anywhere: the full-library audit found every theorem within the standard five axioms except the 16 public theorems that depend on the 15 explicitly declared interface axioms (<code class="inline-code">SIC_POVM_Stark</code>, <code class="inline-code">IGFunctor</code>, <code class="inline-code">IGMorphism</code>) catalogued in <a href="https://github.com/umpolungfish/general-stark-theorem-lean4/blob/main/docs/AXIOM_AUDIT.md" target="_blank" rel="noopener noreferrer" class="archival-link mono">docs/AXIOM_AUDIT.md &#8599;</a>.
+              There are zero <code class="inline-code">sorry</code>s in the tree, and no <code class="inline-code">sorryAx</code> anywhere: the full-library audit found every theorem within the standard five axioms except the 16 public theorems that rest on the 15 declared interface axioms in the SIC bridge files (<code class="inline-code">SIC_POVM_Stark</code>, <code class="inline-code">IGFunctor</code>, <code class="inline-code">IGMorphism</code>), downstream of the Stark theorem itself, all behind the MixedSignatureStarkConjecture hypothesis, catalogued in <a href="https://github.com/umpolungfish/general-stark-theorem-lean4/blob/main/docs/AXIOM_AUDIT.md" target="_blank" rel="noopener noreferrer" class="archival-link mono">docs/AXIOM_AUDIT.md &#8599;</a>.
             </p>
           </section>
 
@@ -1928,7 +1928,7 @@ lake build Imscribing   # 8,114 jobs, 0 sorries, axiom footprints printed</code>
       <footer class="colophon">
         <div>
           Lean 4 + Mathlib formalization · 87 modules · 8,114 build jobs · 1,960 theorems axiom-audited · zero sorries ·
-          axiom footprint within the standard five (16 theorems on 15 declared interface axioms; see <a href="https://github.com/umpolungfish/general-stark-theorem-lean4/blob/main/docs/AXIOM_AUDIT.md" target="_blank" rel="noopener noreferrer" class="archival-link mono">docs/AXIOM_AUDIT.md</a>)
+          axiom footprint within the standard five (full audit in <a href="https://github.com/umpolungfish/general-stark-theorem-lean4/blob/main/docs/AXIOM_AUDIT.md" target="_blank" rel="noopener noreferrer" class="archival-link mono">docs/AXIOM_AUDIT.md</a>)
         </div>
         <div class="colophon-links">
           <a
