@@ -3051,7 +3051,7 @@ depends on axioms: [<span class="ax">propext</span>, <span class="ax">Classical.
     </section>
 
     <!-- ===================================================================
-         SPREAD 09 — REPRODUCIBLE BUILD & 2^k ORBIT TOWER
+         SPREAD 09 — REPRODUCIBLE BUILD & 2<sup>k</sup> ORBIT TOWER
          =================================================================== -->
     <section class="spread spread--spined" id="s09" data-sec-index="8" data-reveal>
       <div class="spread-container">
@@ -3063,7 +3063,7 @@ depends on axioms: [<span class="ax">propext</span>, <span class="ax">Classical.
             </div>
             <h2 class="headline-h2">
               <span class="line"><span class="line-inner">Reproducible Build</span></span>
-              <span class="line"><span class="line-inner"><span data-cipher>&amp; 2^k Tower</span></span></span>
+              <span class="line"><span class="line-inner"><span data-cipher>&amp; 2<sup>k</sup>Tower</span></span></span>
             </h2>
             <hr class="rule-strong">
 
@@ -3498,8 +3498,8 @@ const STARK_DATA = {
     { name: 'ClinkStarkBridge', cat: 'closure', catLabel: 'Orbit & Audit', layer: 'The CLINK-to-Stark formal bridge', theorems: 44, status: 'Std 5 Axioms' },
     { name: 'Stark_Resolution', cat: 'closure', catLabel: 'Orbit & Audit', layer: 'The unconditional master closure theorem', theorems: 31, status: '0 sorryAx' },
     { name: 'StarkAudit', cat: 'closure', catLabel: 'Orbit & Audit', layer: 'Kernel-level axiom audit gate', theorems: 12, status: 'Std 3 Axioms' },
-    { name: 'SIC2kOrbit', cat: 'closure', catLabel: 'Orbit & Audit', layer: 'Phase space ZMod(2^k) × ZMod(2^k), symplectic form, Weyl–Heisenberg orbit of size 4^k', theorems: 57, status: 'Std 5 Axioms' },
-    { name: 'StarkTower2k', cat: 'class-number', catLabel: 'Class Number', layer: 'Pell-unit tower over the 2^k discriminants; corrected quartic coefficient', theorems: 61, status: 'Std 5 Axioms' },
+    { name: 'SIC2kOrbit', cat: 'closure', catLabel: 'Orbit & Audit', layer: 'Phase space ZMod(2<sup>k</sup>) × ZMod(2<sup>k</sup>), symplectic form, Weyl–Heisenberg orbit of size 4^k', theorems: 57, status: 'Std 5 Axioms' },
+    { name: 'StarkTower2k', cat: 'class-number', catLabel: 'Class Number', layer: 'Pell-unit tower over the 2<sup>k</sup> discriminants; corrected quartic coefficient', theorems: 61, status: 'Std 5 Axioms' },
     { name: 'ShintaniBase', cat: 'class-number', catLabel: 'Class Number', layer: 'Cone tiling, parallelepiped representatives, and ideal ℤ-basis extraction', theorems: 83, status: 'Std 5 Axioms' },
     { name: 'ShintaniBarnesAnalytic', cat: 'analytic', catLabel: 'Kronecker & Zeta', layer: 'Convergent Barnes double zeta (s > 2) and the summed Mellin formula', theorems: 76, status: 'Std 5 Axioms' },
     { name: 'ShintaniBarnesLayer3', cat: 'analytic', catLabel: 'Kronecker & Zeta', layer: 'Double-sine model, rho-cancellation, and the Lerch-derivative formula', theorems: 91, status: 'Std 5 Axioms' },
@@ -5596,7 +5596,7 @@ function renderTowerChart(tooltip) {
   const svgElNode = svgEl('svg', {
     style: 'width:100%;height:auto;display:block;overflow:visible;',
     role: 'group',
-    'aria-label': '2^k tower scaling from k = 1 (d = 2) to k = 11 (d = 2048)',
+    'aria-label': '2<sup>k</sup> tower scaling from k = 1 (d = 2) to k = 11 (d = 2048)',
   });
   const gridG = svgEl('g');
   const lineG = svgEl('g');
@@ -5608,12 +5608,12 @@ function renderTowerChart(tooltip) {
   towerHost.appendChild(svgElNode);
 
   const capApi = renderFigureCaption('capTower2k', {
-    fig: 'FIG. 09 · PELL & SIC ORBIT TOWER (2^k)',
-    caption: 'Scaling of Weyl–Heisenberg orbit log₁₀(4^k) and fundamental regulator log(ε_k) for d = 2^k.',
+    fig: 'FIG. 09 · PELL & SIC ORBIT TOWER (2<sup>k</sup>)',
+    caption: 'Scaling of Weyl–Heisenberg orbit log₁₀(4^k) and fundamental regulator log(ε_k) for d = 2<sup>k</sup>.',
     cols: [
       { label: 'k', num: true },
-      { label: 'd = 2^k', num: true },
-      { label: 'Trace 2^k − 1', num: true },
+      { label: 'd = 2<sup>k</sup>', num: true },
+      { label: 'Trace 2<sup>k</sup> − 1', num: true },
       { label: 'log₁₀(4^k)', num: true },
       { label: 'log(ε_k)', num: true },
     ],
