@@ -6,6 +6,7 @@ import Imscribing.IGFunctor
 import Imscribing.IGMorphism
 import Imscribing.Millennium.BoundaryLog
 import Imscribing.Millennium.ClinkStarkBridge
+import Imscribing.Millennium.D2048RayModulus
 import Imscribing.Millennium.GrammarSICPOVM_ZaunerBridge
 import Imscribing.Millennium.GrammarUniversalDualFrameSICPOVM
 import Imscribing.Millennium.LFuncDerivZero
