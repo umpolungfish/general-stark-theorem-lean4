@@ -120,7 +120,7 @@ theorem orbitList_mem_reduced (f : ℕ × ℕ × ℤ) (hf : f ∈ reducedForms) 
 theorem key_return_cert :
     ∀ f ∈ reducedForms, ∀ i ∈ List.range 120,
       key (rhoIter i f) = key f → rhoIter i f = f := by
-  native_decide
+  native_decide 
 
 theorem key_return (f : ℕ × ℕ × ℤ) (hf : f ∈ reducedForms) (i : ℕ) (hi : i < 120)
     (hkey : key (rho^[i] f) = key f) : rho^[i] f = f := by
